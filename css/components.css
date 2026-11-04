@@ -1,17 +1,19 @@
 /* Top navbar (desktop) */
+/* Top navbar (desktop): transparent, so it sits on the yellow */
 .vault-topnav {
-  background-color: var(--vault-dark);
+  background-color: transparent;
+  padding: 0.75rem 1.5rem;
 }
 .vault-topnav .navbar-item {
-  color: var(--vault-on-dark);
+  color: var(--vault-on-bg);
+  font-weight: 700;
 }
 .vault-topnav a.navbar-item:hover {
-  background-color: rgba(255, 255, 255, 0.12);
-  color: var(--vault-on-dark);
+  background-color: rgba(22, 13, 8, 0.08);
+  color: var(--vault-on-bg);
 }
 .vault-logo {
-  font-weight: 700;
-  font-size: 1.25rem;
+  font-size: 1.4rem;
 }
 
 /* Bottom tab bar (mobile) */
@@ -55,7 +57,104 @@
 .vault-card {
   background-color: var(--vault-dark);
   color: var(--vault-on-dark);
+  height: 100%; /* fill the whole column so all three cards match */
 }
 .vault-card .title {
   color: var(--vault-on-dark);
+}
+
+/* Hero */
+.vault-hero {
+  position: relative; /* lets the glow and big letter position inside it */
+  overflow: hidden; /* clips them at the edges */
+  padding-top: 5rem;
+  padding-bottom: 6rem;
+}
+.vault-hero .container {
+  position: relative;
+  z-index: 1; /* keeps text above the decorations */
+}
+.vault-hero-title {
+  font-size: clamp(3rem, 9vw, 6.5rem); /* scales with screen width */
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+.vault-hero-sub {
+  font-size: 1.35rem;
+  max-width: 28rem;
+  opacity: 0.8;
+  margin-bottom: 2rem;
+}
+
+/* Soft glow behind the hero */
+.vault-hero::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -10%;
+  width: 40rem;
+  height: 40rem;
+  transform: translateY(-50%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0) 65%
+  );
+}
+
+/* Huge faint letter, like the reference */
+.vault-hero::after {
+  content: "V";
+  position: absolute;
+  right: 5%;
+  top: -4rem;
+  font-size: 30rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--vault-dark);
+  opacity: 0.06;
+  pointer-events: none;
+}
+@media screen and (max-width: 768px) {
+  .vault-hero::after {
+    font-size: 16rem;
+  }
+}
+
+/* Section heading */
+.vault-section-title {
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 500;
+  margin-bottom: 2rem;
+}
+
+/* Pill buttons and soft hover lift */
+.button {
+  border-radius: 999px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.button.is-dark:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(22, 13, 8, 0.25);
+}
+
+/* Softer cards */
+.vault-card {
+  border-radius: 1.25rem;
+  transition: transform 0.2s;
+}
+.vault-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Respect people who turn off motion in their device settings */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

@@ -13,3 +13,14 @@ body {
   background-color: var(--vault-dark);
   color: var(--vault-on-dark);
 }
+
+.button.is-dark.is-outlined {
+  background-color: transparent;
+  color: var(--vault-dark);
+  border-color: var(--vault-dark);
+}
+
+.button.is-dark.is-outlined:hover {
+  background-color: var(--vault-dark);
+  color: var(--vault-on-dark);
+}
