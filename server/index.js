@@ -36,21 +36,35 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-// GET /api/products           -> all products
-// GET /api/products?brand=Sega -> only Sega
-// GET /api/products?search=mario -> names containing "mario"
+// GET /api/products                    -> all products, A to Z
+// GET /api/products?sort=newest&limit=4 -> the 4 most recently added
+// GET /api/products?brand=Sega         -> only Sega
+// GET /api/products?search=mario       -> names containing "mario"
 app.get("/api/products", async (req, res) => {
-  const { search, brand } = req.query;
+  const { search, brand, limit, sort } = req.query;
 
-  let query = supabase.from("products").select("*").order("name");
+  let query = supabase.from("products").select("*");
+
+  if (sort === "newest") {
+    // Newest first; id breaks ties between products added together
+    query = query
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false });
+  } else {
+    query = query.order("name");
+  }
 
   if (brand) query = query.eq("brand", String(brand));
   if (search) query = query.ilike("name", `%${String(search).slice(0, 50)}%`);
 
+  // Only accept a whole number, and never more than 100
+  const max = Number(limit);
+  if (Number.isInteger(max) && max > 0) query = query.limit(Math.min(max, 100));
+
   const { data, error } = await query;
 
   if (error) {
-    console.error(error); // full details stay in YOUR terminal
+    console.error(error);
     return res.status(500).json({ error: "Could not load products." });
   }
   res.json(data);

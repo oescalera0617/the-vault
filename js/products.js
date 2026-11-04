@@ -12,10 +12,7 @@ function el(tag, className, text) {
 const CATEGORY_ICONS = { game: "💿", console: "🎮", accessory: "🕹️" };
 
 function makeProductCard(product) {
-  const column = el(
-    "div",
-    "column is-half-mobile is-one-third-tablet is-one-quarter-desktop",
-  );
+  const column = el("div", "column is-half-mobile is-one-quarter-tablet");
   const card = el("article", "vault-product");
   card.dataset.brand = product.brand; // lets us theme by brand later
 
@@ -37,7 +34,9 @@ async function loadProducts() {
   if (!grid) return; // this page has no product grid
 
   try {
-    const response = await fetch(`${CONFIG.API_URL}/api/products`);
+    const response = await fetch(
+      `${CONFIG.API_URL}/api/products?sort=newest&limit=${CONFIG.HOME_PRODUCT_COUNT}`,
+    );
     if (!response.ok) throw new Error(`Server answered ${response.status}`);
 
     const products = await response.json();
