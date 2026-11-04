@@ -53,16 +53,6 @@
   }
 }
 
-/* Cards */
-.vault-card {
-  background-color: var(--vault-dark);
-  color: var(--vault-on-dark);
-  height: 100%; /* fill the whole column so all three cards match */
-}
-.vault-card .title {
-  color: var(--vault-on-dark);
-}
-
 /* Hero */
 .vault-hero {
   position: relative; /* lets the glow and big letter position inside it */
@@ -108,15 +98,6 @@
   box-shadow: 0 6px 14px rgba(22, 13, 8, 0.25);
 }
 
-/* Softer cards */
-.vault-card {
-  border-radius: 1.25rem;
-  transition: transform 0.2s;
-}
-.vault-card:hover {
-  transform: translateY(-4px);
-}
-
 /* Respect people who turn off motion in their device settings */
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -149,13 +130,46 @@
   }
 }
 
+/* Narrow centered column for forms */
+.vault-narrow {
+  max-width: 28rem;
+}
+
+/* Outlined cards: transparent with a dark border, like the outlined buttons */
+.vault-card {
+  border: 1.5px solid var(--vault-dark);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  height: 100%;
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
+}
+.vault-card:hover {
+  transform: translateY(-4px);
+  background-color: rgba(22, 13, 8, 0.04);
+}
+.vault-step {
+  font-size: 2.5rem;
+  font-weight: 300;
+  line-height: 1;
+  opacity: 0.5;
+  margin-bottom: 0.75rem;
+}
+
+/* Match the button borders to the cards */
+.button.is-outlined {
+  border-width: 1.5px;
+}
+
 /* Product cards */
 .vault-product {
-  background-color: var(--vault-dark);
-  color: var(--vault-on-dark);
-  border-radius: 1.25rem;
-  padding: 1rem;
+  display: flex;
+  flex-direction: column;
   height: 100%;
+  padding: 0.75rem;
+  border: 1.5px solid var(--vault-dark);
+  border-radius: 1.25rem;
   transition: transform 0.2s;
 }
 .vault-product:hover {
@@ -166,31 +180,58 @@
   place-items: center;
   font-size: 3rem;
   aspect-ratio: 4 / 3;
-  border-radius: 0.75rem;
-  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 0.9rem;
+  background-color: rgba(22, 13, 8, 0.07); /* soft tint, no black block */
   margin-bottom: 0.75rem;
 }
-.vault-product-meta {
-  font-size: 0.75rem;
-  opacity: 0.7;
+.vault-tag {
+  align-self: flex-start;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1.5px solid var(--vault-dark);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
 }
 .vault-product-name {
   font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.25;
-  margin: 0.25rem 0;
+  margin: 0.6rem 0 0.15rem;
 }
-.vault-product-condition {
+.vault-product-meta {
   font-size: 0.8rem;
-  opacity: 0.8;
+  opacity: 0.7;
+}
+.vault-product-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: auto; /* pushes price and buttons to the bottom, so all cards line up */
+  padding: 0.75rem 0;
 }
 .vault-product-price {
   font-size: 1.25rem;
   font-weight: 700;
-  margin-top: 0.5rem;
 }
-
-/* Narrow centered column for forms */
-.vault-narrow {
-  max-width: 28rem;
+.vault-product-stock {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+.vault-product-stock.is-soldout {
+  color: #8c1c13;
+  font-weight: 700;
+  opacity: 1;
+}
+.vault-product-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.vault-add {
+  flex: 1; /* the button takes all the space the heart doesn't */
+}
+.vault-heart {
+  font-size: 1.1rem;
+  padding-inline: 0.9rem;
 }
