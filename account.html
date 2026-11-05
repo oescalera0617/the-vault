@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="has-navbar-fixed-top">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,11 +21,24 @@
   </head>
 
   <body>
-    <nav class="navbar vault-topnav is-hidden-touch" aria-label="Main">
+    <nav class="navbar is-fixed-top vault-topnav" aria-label="Main">
       <div class="navbar-brand">
         <a class="navbar-item vault-logo" href="index.html">The Vault</a>
+        <button
+          class="navbar-burger"
+          type="button"
+          aria-label="Menu"
+          aria-expanded="false"
+          data-target="main-menu"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
       </div>
-      <div class="navbar-menu">
+
+      <div id="main-menu" class="navbar-menu">
         <div class="navbar-start">
           <a class="navbar-item" href="index.html">Home</a>
           <a class="navbar-item" href="#">Search</a>
@@ -146,5 +159,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/config.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/nav.js"></script>
   </body>
 </html>

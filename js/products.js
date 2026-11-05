@@ -21,12 +21,25 @@ function stockLabel(stock) {
 function makeProductCard(product) {
   const column = el("div", "column is-half-mobile is-one-quarter-tablet");
   const card = el("article", "vault-product");
-  card.dataset.brand = product.brand; // handy for brand themes later
+  card.dataset.brand = product.brand;
 
   const stock = Number(product.stock);
   const soldOut = stock <= 0;
 
-  // Price on the left, availability on the right
+  // Image tile, with the heart in its corner
+  const media = el("div", "vault-product-media");
+  const heart = el("button", "button is-dark is-outlined vault-heart", "♡");
+  heart.type = "button";
+  heart.setAttribute("aria-label", "Save to wishlist");
+  media.append(
+    el("div", "vault-product-art", CATEGORY_ICONS[product.category] || "🎮"),
+    heart,
+  );
+
+  const name = el("h3", "vault-product-name", product.name);
+  name.title = product.name; // shows the full name on hover if it's cut off
+
+  // Price and availability
   const row = el("div", "vault-product-row");
   const availability = el("span", "vault-product-stock", stockLabel(stock));
   if (soldOut) availability.classList.add("is-soldout");
@@ -35,7 +48,7 @@ function makeProductCard(product) {
     availability,
   );
 
-  // Buttons (visual placeholders until the cart and wishlist exist)
+  // Placeholder until the cart exists
   const addButton = el(
     "button",
     "button is-dark is-fullwidth vault-add",
@@ -45,20 +58,13 @@ function makeProductCard(product) {
   addButton.disabled = soldOut;
   addButton.dataset.productId = product.id; // the cart will read this later
 
-  const heart = el("button", "button is-dark is-outlined vault-heart", "♡");
-  heart.type = "button";
-  heart.setAttribute("aria-label", "Save to wishlist");
-
-  const actions = el("div", "vault-product-actions");
-  actions.append(addButton, heart);
-
   card.append(
-    el("div", "vault-product-art", CATEGORY_ICONS[product.category] || "🎮"),
+    media,
     el("span", "vault-tag", product.brand),
-    el("h3", "vault-product-name", product.name),
+    name,
     el("p", "vault-product-meta", `${product.console} · ${product.condition}`),
     row,
-    actions,
+    addButton,
   );
 
   column.append(card);

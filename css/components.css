@@ -1,58 +1,3 @@
-/* Top navbar (desktop) */
-/* Top navbar (desktop): transparent, so it sits on the yellow */
-.vault-topnav {
-  background-color: transparent;
-  padding: 0.75rem 1.5rem;
-}
-.vault-topnav .navbar-item {
-  color: var(--vault-on-bg);
-  font-weight: 700;
-}
-.vault-topnav a.navbar-item:hover {
-  background-color: rgba(22, 13, 8, 0.08);
-  color: var(--vault-on-bg);
-}
-.vault-logo {
-  font-size: 1.4rem;
-}
-
-/* Bottom tab bar (mobile) */
-.vault-tabbar {
-  position: fixed; /* stays put while the page scrolls */
-  bottom: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  background-color: var(--vault-dark);
-  z-index: 30;
-}
-.vault-tab {
-  flex: 1; /* four equal-width tabs */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0.5rem 0;
-  font-size: 0.75rem;
-  color: var(--vault-on-dark);
-  opacity: 0.7;
-  transition: opacity 0.2s;
-}
-.vault-tab:hover,
-.vault-tab.is-active {
-  opacity: 1;
-  color: var(--vault-on-dark);
-}
-.vault-tab-icon {
-  font-size: 1.25rem;
-}
-
-/* Keep page content from hiding behind the tab bar on phones */
-@media screen and (max-width: 1023px) {
-  body {
-    padding-bottom: 4.5rem;
-  }
-}
-
 /* Hero */
 .vault-hero {
   position: relative; /* lets the glow and big letter position inside it */
@@ -119,17 +64,6 @@
   pointer-events: none;
 }
 
-/* On phones, the controller moves below the text */
-@media screen and (max-width: 768px) {
-  .vault-hero-art {
-    position: static;
-    display: block;
-    width: min(21rem, 80%);
-    margin: 2rem auto 0;
-    transform: rotate(-14deg);
-  }
-}
-
 /* Narrow centered column for forms */
 .vault-narrow {
   max-width: 28rem;
@@ -162,6 +96,40 @@
   border-width: 1.5px;
 }
 
+/* Navbar: sticky, with a hamburger on phones and tablets */
+.vault-topnav {
+  background-color: var(
+    --vault-bg
+  ); /* solid, so content scrolls beneath it cleanly */
+  border-bottom: 1.5px solid rgba(22, 13, 8, 0.15);
+}
+.vault-topnav .navbar-item {
+  color: var(--vault-on-bg);
+  font-weight: 700;
+}
+.vault-topnav a.navbar-item:hover,
+.vault-topnav a.navbar-item.is-active {
+  background-color: rgba(22, 13, 8, 0.08);
+  color: var(--vault-on-bg);
+}
+.vault-topnav .navbar-burger {
+  color: var(--vault-on-bg);
+}
+.vault-topnav .navbar-burger:hover {
+  background-color: rgba(22, 13, 8, 0.08);
+}
+.vault-topnav .navbar-menu {
+  background-color: var(--vault-bg); /* the dropdown on phones */
+}
+.vault-logo {
+  font-size: 1.4rem;
+}
+@media screen and (min-width: 1024px) {
+  .vault-topnav {
+    padding: 0.5rem 1.5rem;
+  }
+}
+
 /* Product cards */
 .vault-product {
   display: flex;
@@ -175,14 +143,27 @@
 .vault-product:hover {
   transform: translateY(-4px);
 }
+.vault-product-media {
+  position: relative; /* lets the heart sit in the tile's corner */
+  margin-bottom: 0.75rem;
+}
 .vault-product-art {
   display: grid;
   place-items: center;
   font-size: 3rem;
   aspect-ratio: 4 / 3;
   border-radius: 0.9rem;
-  background-color: rgba(22, 13, 8, 0.07); /* soft tint, no black block */
-  margin-bottom: 0.75rem;
+  background-color: rgba(22, 13, 8, 0.07);
+}
+.vault-product .button.vault-heart {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.1rem;
 }
 .vault-tag {
   align-self: flex-start;
@@ -199,6 +180,12 @@
   font-weight: 700;
   line-height: 1.25;
   margin: 0.6rem 0 0.15rem;
+  /* Cut off after two lines so cards stay a similar height */
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .vault-product-meta {
   font-size: 0.8rem;
@@ -208,7 +195,8 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-top: auto; /* pushes price and buttons to the bottom, so all cards line up */
+  gap: 0.5rem;
+  margin-top: auto; /* pushes price and button to the bottom so cards line up */
   padding: 0.75rem 0;
 }
 .vault-product-price {
@@ -218,20 +206,46 @@
 .vault-product-stock {
   font-size: 0.8rem;
   opacity: 0.75;
+  white-space: nowrap;
 }
 .vault-product-stock.is-soldout {
   color: #8c1c13;
   font-weight: 700;
   opacity: 1;
 }
-.vault-product-actions {
-  display: flex;
-  gap: 0.5rem;
-}
-.vault-add {
-  flex: 1; /* the button takes all the space the heart doesn't */
-}
-.vault-heart {
-  font-size: 1.1rem;
-  padding-inline: 0.9rem;
+
+/* Phones: tighter cards, price above availability */
+@media screen and (max-width: 768px) {
+  .vault-product {
+    padding: 0.6rem;
+  }
+  .vault-product-name {
+    font-size: 0.95rem;
+  }
+  .vault-product-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    padding: 0.6rem 0;
+  }
+  .vault-product-price {
+    font-size: 1.15rem;
+  }
+  .vault-product .button.vault-add {
+    font-size: 0.9rem;
+  }
+
+  /* Hero: tighter spacing and a bigger controller */
+  .vault-hero {
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+  }
+  .vault-hero-art {
+    position: static;
+    display: block;
+    width: 130%;
+    max-width: none; /* Bulma limits images to 100% by default */
+    margin: 1rem 0 -1rem -15%; /* the negative left margin re-centers the wider image */
+    transform: rotate(-14deg);
+  }
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="has-navbar-fixed-top">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,12 +22,24 @@
   </head>
 
   <body>
-    <!-- DESKTOP NAV: hidden on phones and tablets (is-hidden-touch) -->
-    <nav class="navbar vault-topnav is-hidden-touch" aria-label="Main">
+    <nav class="navbar is-fixed-top vault-topnav" aria-label="Main">
       <div class="navbar-brand">
         <a class="navbar-item vault-logo" href="index.html">The Vault</a>
+        <button
+          class="navbar-burger"
+          type="button"
+          aria-label="Menu"
+          aria-expanded="false"
+          data-target="main-menu"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
       </div>
-      <div class="navbar-menu">
+
+      <div id="main-menu" class="navbar-menu">
         <div class="navbar-start">
           <a class="navbar-item" href="index.html">Home</a>
           <a class="navbar-item" href="#">Search</a>
@@ -39,22 +51,6 @@
           </div>
         </div>
       </div>
-    </nav>
-
-    <!-- MOBILE TAB BAR: hidden on desktop (is-hidden-desktop) -->
-    <nav class="vault-tabbar is-hidden-desktop" aria-label="Main">
-      <a href="index.html" class="vault-tab is-active">
-        <span class="vault-tab-icon">🏠</span><span>Home</span>
-      </a>
-      <a href="#" class="vault-tab">
-        <span class="vault-tab-icon">🔍</span><span>Search</span>
-      </a>
-      <a href="#" class="vault-tab">
-        <span class="vault-tab-icon">🛒</span><span>Cart</span>
-      </a>
-      <a href="account.html" class="vault-tab">
-        <span class="vault-tab-icon">👤</span><span>Account</span>
-      </a>
     </nav>
 
     <!-- HOMEPAGE -->
@@ -119,6 +115,7 @@
       </section>
       <script src="js/config.js"></script>
       <script src="js/products.js"></script>
+      <script src="js/nav.js"></script>
     </main>
   </body>
 </html>
