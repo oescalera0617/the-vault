@@ -300,3 +300,148 @@
   padding-left: calc(1em - 1.5px);
   padding-right: calc(1em - 1.5px);
 }
+
+/* Account page: same outlined style as the homepage */
+
+/* Narrow centered column (the extra class beats Bulma's container width) */
+.container.vault-narrow {
+  max-width: 30rem;
+}
+.vault-auth {
+  padding-top: 2.5rem;
+}
+
+/* Greeting */
+.vault-auth-hero {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.vault-auth-title {
+  font-size: clamp(3rem, 14vw, 5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--vault-on-bg);
+}
+.vault-auth-sub {
+  font-size: 1.25rem;
+  color: var(--vault-on-bg);
+  opacity: 0.9;
+  margin-top: 0.75rem;
+}
+
+/* The card: transparent with a dark border, like the homepage cards */
+.vault-auth-card {
+  border: 1.5px solid var(--vault-dark);
+  border-radius: 1.25rem;
+  padding: 2rem 1.5rem;
+  color: var(--vault-on-bg);
+}
+.vault-auth-heading {
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  overflow-wrap: anywhere; /* long names wrap instead of overflowing */
+}
+
+/* Form fields: bigger text, strong contrast */
+.vault-auth .label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--vault-on-bg);
+  margin-bottom: 0.4rem;
+}
+.vault-auth .input {
+  height: 3.25rem;
+  font-size: 1.05rem;
+  font-family: inherit;
+  color: var(--vault-on-bg);
+  background-color: var(--vault-bg); /* same yellow as the page */
+  border: 1.5px solid var(--vault-dark);
+  border-radius: 999px;
+  box-shadow: none;
+}
+.vault-auth .input::placeholder {
+  color: rgba(22, 13, 8, 0.6);
+  opacity: 1; /* some browsers fade placeholders by default */
+}
+.vault-auth .input:focus {
+  background-color: var(--vault-bg); /* stays yellow, no white flash */
+  border-color: var(--vault-dark);
+  box-shadow: 0 0 0 3px rgba(22, 13, 8, 0.25); /* soft ring shows which field is active */
+}
+.vault-auth .control.has-icons-left .icon {
+  height: 3.25rem;
+  width: 3rem;
+  color: var(--vault-dark);
+  opacity: 0.75;
+}
+
+/* Buttons inside the card: taller and easier to tap */
+.vault-auth .button {
+  height: 3.25rem;
+  font-size: 1.05rem;
+}
+
+/* Logged-in view */
+.vault-avatar {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background-color: var(--vault-dark);
+  color: var(--vault-on-dark);
+  font-size: 2rem;
+  font-weight: 700;
+}
+#account-email {
+  font-size: 1rem;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+.vault-credit {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  background-color: rgba(
+    22,
+    13,
+    8,
+    0.07
+  ); /* soft tint, like the product image tiles */
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+  color: var(--vault-on-bg);
+}
+.vault-credit strong {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--vault-on-bg);
+}
+
+@media screen and (max-width: 480px) {
+  .vault-auth-card {
+    padding: 1.5rem 1.1rem;
+  }
+}
+
+/* Keep browser autofill from painting its own color over the fields */
+.vault-auth .input:-webkit-autofill,
+.vault-auth .input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--vault-bg) inset;
+  -webkit-text-fill-color: var(--vault-on-bg);
+  caret-color: var(--vault-on-bg);
+}
+
+/* Icons stay the same brown in every state (resting, hover, focus) */
+.vault-auth .control.has-icons-left .input ~ .icon,
+.vault-auth .control.has-icons-left .input:hover ~ .icon,
+.vault-auth .control.has-icons-left .input:focus ~ .icon {
+  color: var(--vault-dark);
+  opacity: 0.75;
+}

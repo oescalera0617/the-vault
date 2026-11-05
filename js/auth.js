@@ -17,6 +17,12 @@ function clearMessage() {
   $("auth-message").className = "notification is-hidden";
 }
 
+// Updates the big greeting at the top of the page
+function setHero(title, sub) {
+  $("auth-hero-title").textContent = title;
+  $("auth-hero-sub").textContent = sub;
+}
+
 // ---------- Log in / sign up toggle ----------
 let mode = "login";
 
@@ -26,6 +32,8 @@ function setMode(newMode) {
   $("login-form").classList.toggle("is-hidden", !isLogin);
   $("signup-form").classList.toggle("is-hidden", isLogin);
   $("auth-heading").textContent = isLogin ? "Log in" : "Create account";
+  if (isLogin) setHero("Hello", "Welcome back!");
+  else setHero("Join us", "Create a free account");
   $("auth-toggle").textContent = isLogin
     ? "New here? Create an account"
     : "Already have an account? Log in";
@@ -86,7 +94,8 @@ async function render(session) {
   const loggedIn = Boolean(session);
   $("logged-out").classList.toggle("is-hidden", loggedIn);
   $("logged-in").classList.toggle("is-hidden", !loggedIn);
-  if (!loggedIn) return;
+  if (!loggedIn) return setMode(mode); // also resets the greeting
+  setHero("Hello", "Good to see you again!");
 
   $("account-email").textContent = session.user.email;
 
@@ -104,6 +113,8 @@ async function render(session) {
     return showMessage("Couldn't load your profile.", "is-danger");
   }
   $("account-name").textContent = data.display_name;
+  $("account-initial").textContent =
+    data.display_name.charAt(0).toUpperCase() || "?";
   $("account-credit").textContent = `$${Number(data.store_credit).toFixed(2)}`;
 }
 

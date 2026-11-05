@@ -8,3 +8,9 @@ body {
 .subtitle {
   color: var(--vault-on-bg);
 }
+
+/* Yellow all the way down, even on short pages, and light form controls */
+html {
+  background-color: var(--vault-bg);
+  color-scheme: light;
+}
