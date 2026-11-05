@@ -28,9 +28,17 @@ function makeProductCard(product) {
 
   // Image tile, with the heart in its corner
   const media = el("div", "vault-product-media");
-  const heart = el("button", "button is-dark is-outlined vault-heart", "♡");
+  const heart = el("button", "button is-dark is-outlined vault-heart");
   heart.type = "button";
   heart.setAttribute("aria-label", "Save to wishlist");
+
+  // Font Awesome draws icons from CSS classes on an <i> element.
+  // aria-hidden keeps screen readers from announcing it, since the
+  // button's aria-label already describes it.
+  const heartIcon = el("i", "fa-solid fa-heart");
+  heartIcon.setAttribute("aria-hidden", "true");
+  heart.append(heartIcon);
+
   media.append(
     el("div", "vault-product-art", CATEGORY_ICONS[product.category] || "🎮"),
     heart,

@@ -31,18 +31,6 @@
   margin-bottom: 2rem;
 }
 
-/* Pill buttons and soft hover lift */
-.button {
-  border-radius: 999px;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
-}
-.button.is-dark:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(22, 13, 8, 0.25);
-}
-
 /* Respect people who turn off motion in their device settings */
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -89,11 +77,6 @@
   line-height: 1;
   opacity: 0.5;
   margin-bottom: 0.75rem;
-}
-
-/* Match the button borders to the cards */
-.button.is-outlined {
-  border-width: 1.5px;
 }
 
 /* Navbar: sticky, with a hamburger on phones and tablets */
@@ -248,4 +231,72 @@
     margin: 1rem 0 -1rem -15%; /* the negative left margin re-centers the wider image */
     transform: rotate(-14deg);
   }
+}
+
+/* Buttons: pill-shaped, dark and outlined swap places on hover */
+.button {
+  /* Bulma calculates padding from this variable, so setting it keeps
+     padding + border constant and stops the size from jumping */
+  --bulma-button-border-width: 1.5px;
+  border-width: 1.5px;
+  border-style: solid;
+  border-radius: 999px;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+/* Resting states: same border color on both, so only the fill changes */
+.button.is-dark,
+.button.is-dark.is-outlined {
+  border-color: var(--vault-dark);
+}
+.button.is-dark {
+  background-color: var(--vault-dark);
+  color: var(--vault-on-dark);
+}
+.button.is-dark.is-outlined {
+  background-color: transparent;
+  color: var(--vault-dark);
+}
+
+/* Swapped states (hover on mouse devices, press on touch screens).
+   Sold-out (disabled) buttons are skipped. */
+@media (hover: hover) {
+  .button.is-dark:not([disabled]):hover {
+    background-color: transparent;
+    color: var(--vault-dark);
+    border-color: var(--vault-dark);
+  }
+  .button.is-dark.is-outlined:not([disabled]):hover {
+    background-color: var(--vault-dark);
+    color: var(--vault-on-dark);
+    border-color: var(--vault-dark);
+  }
+}
+.button.is-dark:not([disabled]):active {
+  background-color: transparent;
+  color: var(--vault-dark);
+  border-color: var(--vault-dark);
+}
+.button.is-dark.is-outlined:not([disabled]):active {
+  background-color: var(--vault-dark);
+  color: var(--vault-on-dark);
+  border-color: var(--vault-dark);
+}
+
+/* Same size for every button, whichever style it uses.
+   These values match Bulma's defaults (0.5em / 1em padding), minus the border.
+   :not(.vault-heart) leaves the round heart button alone. */
+.button:not(.vault-heart),
+.button.is-dark:not(.vault-heart),
+.button.is-dark.is-outlined:not(.vault-heart) {
+  box-sizing: border-box;
+  border-width: 1.5px;
+  border-style: solid;
+  padding-top: calc(0.5em - 1.5px);
+  padding-bottom: calc(0.5em - 1.5px);
+  padding-left: calc(1em - 1.5px);
+  padding-right: calc(1em - 1.5px);
 }

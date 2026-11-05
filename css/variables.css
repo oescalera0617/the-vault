@@ -3,7 +3,7 @@
 :root {
   --vault-bg: #f3bd37; /* mustard yellow page background */
   --vault-dark: #160d08; /* near-black brown */
-  --vault-on-dark: #ffffff; /* white text on the dark color */
+  --vault-on-dark: #f3bd37; /* background text on the dark color */
   --vault-on-bg: #160d08; /* dark text on the yellow */
   --vault-font: "Fraunces", serif;
 }
