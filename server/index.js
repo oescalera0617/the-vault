@@ -36,26 +36,76 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-// GET /api/products                    -> all products, A to Z
-// GET /api/products?sort=newest&limit=4 -> the 4 most recently added
-// GET /api/products?brand=Sega         -> only Sega
-// GET /api/products?search=mario       -> names containing "mario"
+// ---------- Product list: filters, search, sorting ----------
+const BRANDS = ["Nintendo", "Sony", "Xbox", "Sega"];
+const CATEGORIES = ["game", "console", "accessory"];
+
+// The only sort orders we allow: [column, ascending?]
+const SORTS = {
+  name: [["name", true]],
+  newest: [
+    ["created_at", false],
+    ["id", false],
+  ],
+  price_asc: [
+    ["price", true],
+    ["name", true],
+  ],
+  price_desc: [
+    ["price", false],
+    ["name", true],
+  ],
+};
+
+// "Nintendo,Sega" -> ["Nintendo", "Sega"]. If an allow-list is given,
+// anything not on it is dropped. Capped at 10 items of 40 characters.
+function toList(value, allowed) {
+  if (typeof value !== "string") return [];
+  const items = value
+    .split(",")
+    .map((item) => item.trim().slice(0, 40))
+    .filter(Boolean)
+    .slice(0, 10);
+  return allowed ? items.filter((item) => allowed.includes(item)) : items;
+}
+
+// Returns a valid price as a number, or null if it's missing or junk
+function toPrice(value) {
+  const number = Number(value);
+  const valid = value !== undefined && value !== "" && Number.isFinite(number);
+  return valid && number >= 0 ? number : null;
+}
+
+// Examples:
+//   /api/products?brand=Sega,Nintendo&category=game
+//   /api/products?min_price=10&max_price=30&sort=price_asc
+//   /api/products?search=mario&in_stock=true
+//   /api/products?sort=newest&limit=4
 app.get("/api/products", async (req, res) => {
-  const { search, brand, limit, sort } = req.query;
+  const { search, sort, limit, in_stock } = req.query;
+  const brands = toList(req.query.brand, BRANDS);
+  const categories = toList(req.query.category, CATEGORIES);
+  const consoles = toList(req.query.console);
+  const minPrice = toPrice(req.query.min_price);
+  const maxPrice = toPrice(req.query.max_price);
 
   let query = supabase.from("products").select("*");
 
-  if (sort === "newest") {
-    // Newest first; id breaks ties between products added together
-    query = query
-      .order("created_at", { ascending: false })
-      .order("id", { ascending: false });
-  } else {
-    query = query.order("name");
+  if (brands.length) query = query.in("brand", brands);
+  if (categories.length) query = query.in("category", categories);
+  if (consoles.length) query = query.in("console", consoles);
+  if (minPrice !== null) query = query.gte("price", minPrice);
+  if (maxPrice !== null) query = query.lte("price", maxPrice);
+  if (in_stock === "true") query = query.gt("stock", 0);
+  if (typeof search === "string" && search.trim()) {
+    query = query.ilike("name", `%${search.trim().slice(0, 50)}%`);
   }
 
-  if (brand) query = query.eq("brand", String(brand));
-  if (search) query = query.ilike("name", `%${String(search).slice(0, 50)}%`);
+  // Object.hasOwn stops odd values like "constructor" from slipping through
+  const order = Object.hasOwn(SORTS, sort) ? SORTS[sort] : SORTS.name;
+  order.forEach(([column, ascending]) => {
+    query = query.order(column, { ascending });
+  });
 
   // Only accept a whole number, and never more than 100
   const max = Number(limit);
@@ -93,6 +143,18 @@ app.get("/api/products/:id", async (req, res) => {
     return res.status(404).json({ error: "Product not found." });
   }
   res.json(data);
+});
+
+// GET /api/consoles -> ["Dreamcast", "Game Boy Advance", ...] for the filter list
+app.get("/api/consoles", async (req, res) => {
+  const { data, error } = await supabase.from("products").select("console");
+
+  if (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Could not load consoles." });
+  }
+  const names = [...new Set(data.map((row) => row.console))].sort();
+  res.json(names);
 });
 
 app.listen(PORT, () => {

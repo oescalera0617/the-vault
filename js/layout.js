@@ -1,0 +1,59 @@
+// Builds the navbar on every page so the menu lives in one place.
+// To add or rename a link, edit NAV_LINKS. Use "#" for pages that don't exist yet.
+const NAV_LINKS = [
+  { label: "Home", href: "index.html", side: "start" },
+  { label: "Browse", href: "browse.html", side: "start" },
+  { label: "Cart", href: "#", side: "end" },
+];
+
+// Which page are we on? (".html" is removed so it also works on Netlify)
+const currentPage =
+  location.pathname.split("/").pop().replace(".html", "") || "index";
+// The product page highlights "Browse", since you arrive there from it
+const activeKey = currentPage === "product" ? "browse" : currentPage;
+
+// This HTML contains only our own fixed text, never user input,
+// so it's safe to build as a string.
+function navLink(link) {
+  const isActive = link.href.replace(".html", "") === activeKey;
+  return `<a class="navbar-item${isActive ? " is-active" : ""}" href="${link.href}">${link.label}</a>`;
+}
+
+const startLinks = NAV_LINKS.filter((l) => l.side === "start")
+  .map(navLink)
+  .join("");
+const endLinks = NAV_LINKS.filter((l) => l.side === "end")
+  .map(navLink)
+  .join("");
+
+document.getElementById("site-nav").innerHTML = `
+  <nav class="navbar is-fixed-top vault-topnav" aria-label="Main">
+    <div class="navbar-brand">
+      <a class="navbar-item vault-logo" href="index.html">${CONFIG.STORE_NAME}</a>
+      <button class="navbar-burger" type="button" aria-label="Menu"
+              aria-expanded="false" data-target="main-menu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <div id="main-menu" class="navbar-menu">
+      <div class="navbar-start">${startLinks}</div>
+      <div class="navbar-end">
+        ${endLinks}
+        <div class="navbar-item">
+          <a class="button is-dark" href="account.html">Account</a>
+        </div>
+      </div>
+    </div>
+  </nav>`;
+
+// Opens and closes the mobile menu when the hamburger is tapped
+const burger = document.querySelector(".navbar-burger");
+const menu = document.getElementById("main-menu");
+burger.addEventListener("click", () => {
+  const isOpen = burger.classList.toggle("is-active");
+  menu.classList.toggle("is-active", isOpen);
+  burger.setAttribute("aria-expanded", String(isOpen));
+});

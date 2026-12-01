@@ -26,36 +26,7 @@
   </head>
 
   <body>
-    <nav class="navbar is-fixed-top vault-topnav" aria-label="Main">
-      <div class="navbar-brand">
-        <a class="navbar-item vault-logo" href="index.html">The Vault</a>
-        <button
-          class="navbar-burger"
-          type="button"
-          aria-label="Menu"
-          aria-expanded="false"
-          data-target="main-menu"
-        >
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-        </button>
-      </div>
-
-      <div id="main-menu" class="navbar-menu">
-        <div class="navbar-start">
-          <a class="navbar-item" href="index.html">Home</a>
-          <a class="navbar-item" href="#">Search</a>
-        </div>
-        <div class="navbar-end">
-          <a class="navbar-item" href="#">Cart</a>
-          <div class="navbar-item">
-            <a class="button is-dark" href="account.html">Account</a>
-          </div>
-        </div>
-      </div>
-    </nav>
+    <div id="site-nav"></div>
 
     <!-- HOMEPAGE -->
     <main>
@@ -113,13 +84,15 @@
           <p id="product-status" class="has-text-centered"></p>
           <div id="product-grid" class="columns is-multiline is-mobile"></div>
           <div class="has-text-centered mt-5">
-            <a class="button is-dark is-outlined" href="#">View all games</a>
+            <a class="button is-dark is-outlined" href="browse.html"
+              >View all games</a
+            >
           </div>
         </div>
       </section>
       <script src="js/config.js"></script>
+      <script src="js/layout.js"></script>
       <script src="js/products.js"></script>
-      <script src="js/nav.js"></script>
     </main>
   </body>
 </html>

@@ -18,41 +18,64 @@ function stockLabel(stock) {
   return "In stock";
 }
 
-function makeProductCard(product) {
-  const column = el("div", "column is-half-mobile is-one-quarter-tablet");
+// Formats a number as money: 29.99 -> "$29.99"
+function money(amount) {
+  return `$${Number(amount).toFixed(2)}`;
+}
+
+// The image tile: the product photo if it has one, otherwise the emoji icon
+function makeProductArt(product, className) {
+  const art = el("div", className);
+  if (product.image_url) {
+    const img = document.createElement("img");
+    img.src = product.image_url;
+    img.alt = product.name;
+    img.loading = "lazy";
+    art.append(img);
+  } else {
+    art.textContent = CATEGORY_ICONS[product.category] || "🎮";
+  }
+  return art;
+}
+
+function makeProductCard(
+  product,
+  columnClass = "column is-half-mobile is-one-quarter-tablet",
+) {
+  const column = el("div", columnClass);
   const card = el("article", "vault-product");
   card.dataset.brand = product.brand;
 
   const stock = Number(product.stock);
   const soldOut = stock <= 0;
+  const url = `product.html?id=${encodeURIComponent(product.id)}`;
 
-  // Image tile, with the heart in its corner
+  // Image tile (a link to the product page), with the heart in its corner
   const media = el("div", "vault-product-media");
+  const artLink = el("a", "vault-product-art-link");
+  artLink.href = url;
+  artLink.setAttribute("aria-label", `View ${product.name}`);
+  artLink.append(makeProductArt(product, "vault-product-art"));
+
   const heart = el("button", "button is-dark is-outlined vault-heart");
   heart.type = "button";
   heart.setAttribute("aria-label", "Save to wishlist");
-
-  // Font Awesome draws icons from CSS classes on an <i> element.
-  // aria-hidden keeps screen readers from announcing it, since the
-  // button's aria-label already describes it.
   const heartIcon = el("i", "fa-solid fa-heart");
   heartIcon.setAttribute("aria-hidden", "true");
   heart.append(heartIcon);
+  media.append(artLink, heart);
 
-  media.append(
-    el("div", "vault-product-art", CATEGORY_ICONS[product.category] || "🎮"),
-    heart,
-  );
+  const name = el("h3", "vault-product-name");
+  const nameLink = el("a", "", product.name);
+  nameLink.href = url;
+  nameLink.title = product.name; // full name on hover if it's cut off
+  name.append(nameLink);
 
-  const name = el("h3", "vault-product-name", product.name);
-  name.title = product.name; // shows the full name on hover if it's cut off
-
-  // Price and availability
   const row = el("div", "vault-product-row");
   const availability = el("span", "vault-product-stock", stockLabel(stock));
   if (soldOut) availability.classList.add("is-soldout");
   row.append(
-    el("span", "vault-product-price", `$${Number(product.price).toFixed(2)}`),
+    el("span", "vault-product-price", money(product.price)),
     availability,
   );
 
@@ -64,7 +87,7 @@ function makeProductCard(product) {
   );
   addButton.type = "button";
   addButton.disabled = soldOut;
-  addButton.dataset.productId = product.id; // the cart will read this later
+  addButton.dataset.productId = product.id;
 
   card.append(
     media,

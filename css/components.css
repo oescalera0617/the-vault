@@ -445,3 +445,209 @@
   color: var(--vault-dark);
   opacity: 0.75;
 }
+
+/* Page titles */
+.vault-page-title {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+.vault-status {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.vault-result-count {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+/* Browse toolbar: search, sort, filters button */
+.vault-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.vault-search {
+  flex: 1 1 16rem;
+}
+.vault-toolbar .input,
+.vault-toolbar .select select {
+  height: 3rem;
+  font-family: inherit;
+  color: var(--vault-on-bg);
+  background-color: var(--vault-bg);
+  border: 1.5px solid var(--vault-dark);
+  border-radius: 999px;
+  box-shadow: none;
+}
+.vault-toolbar .input::placeholder {
+  color: rgba(22, 13, 8, 0.6);
+  opacity: 1;
+}
+.vault-toolbar .input:focus,
+.vault-toolbar .select select:focus {
+  border-color: var(--vault-dark);
+  box-shadow: 0 0 0 3px rgba(22, 13, 8, 0.25);
+}
+.vault-search .icon {
+  height: 3rem;
+  width: 3rem;
+}
+.vault-search .input ~ .icon,
+.vault-search .input:hover ~ .icon,
+.vault-search .input:focus ~ .icon {
+  color: var(--vault-dark);
+  opacity: 0.75;
+}
+.select.vault-sort:not(.is-multiple):not(.is-loading)::after {
+  border-color: var(--vault-dark);
+}
+
+/* Filters: a sidebar on desktop, a collapsible panel on phones */
+.vault-filters form {
+  border: 1.5px solid var(--vault-dark);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+}
+.vault-filter-group {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+.vault-filter-group legend {
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: 0.5rem;
+}
+.vault-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+  cursor: pointer;
+}
+.vault-check input {
+  accent-color: var(--vault-dark);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.vault-price {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.vault-price .input {
+  height: 2.5rem;
+  font-family: inherit;
+  color: var(--vault-on-bg);
+  background-color: var(--vault-bg);
+  border: 1.5px solid var(--vault-dark);
+  border-radius: 999px;
+  box-shadow: none;
+}
+.vault-price .input:focus {
+  box-shadow: 0 0 0 3px rgba(22, 13, 8, 0.25);
+}
+.button.vault-filter-toggle {
+  display: none;
+}
+@media screen and (max-width: 1023px) {
+  .button.vault-filter-toggle {
+    display: inline-flex;
+  }
+  .vault-filters {
+    display: none;
+    margin-bottom: 1rem;
+  }
+  .vault-filters.is-open {
+    display: block;
+  }
+}
+
+/* Product cards: links and photos */
+.vault-product-art-link {
+  display: block;
+  color: inherit;
+}
+.vault-product-name a {
+  color: inherit;
+}
+.vault-product-name a:hover {
+  text-decoration: underline;
+}
+.vault-product-art {
+  overflow: hidden;
+}
+.vault-product-art img,
+.vault-detail-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Product page */
+.vault-back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  color: var(--vault-on-bg);
+}
+.vault-back:hover {
+  color: var(--vault-on-bg);
+  text-decoration: underline;
+}
+.vault-detail-art {
+  display: grid;
+  place-items: center;
+  font-size: 6rem;
+  aspect-ratio: 4 / 3;
+  border-radius: 1.25rem;
+  background-color: rgba(22, 13, 8, 0.07);
+  overflow: hidden;
+}
+.vault-detail-name {
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0.75rem 0 0.5rem;
+}
+.vault-detail-meta {
+  opacity: 0.75;
+  margin-bottom: 1rem;
+}
+.vault-detail-price {
+  font-size: 2rem;
+  font-weight: 700;
+}
+.vault-detail-description {
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+.vault-detail-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+.button.vault-detail-add {
+  flex: 1;
+  height: 3.25rem;
+}
+.button.vault-detail-heart {
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border-radius: 50%;
+}
+.vault-specs {
+  border-top: 1px solid rgba(22, 13, 8, 0.2);
+}
+.vault-spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(22, 13, 8, 0.2);
+}

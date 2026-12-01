@@ -6,4 +6,10 @@ const CONFIG = {
   // NEVER put the secret / service_role key here.
   SUPABASE_URL: "https://ffhhyesncqjhtfrtmuqd.supabase.co",
   SUPABASE_KEY: "sb_publishable_xceBhzICWmB7Rt4hXX0Ftg_yVzo-VyX",
+  BRANDS: ["Nintendo", "Sony", "Xbox", "Sega"],
+  CATEGORIES: [
+    { value: "game", label: "Games" },
+    { value: "console", label: "Consoles" },
+    { value: "accessory", label: "Accessories" },
+  ],
 };

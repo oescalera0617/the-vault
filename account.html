@@ -25,36 +25,7 @@
   </head>
 
   <body>
-    <nav class="navbar is-fixed-top vault-topnav" aria-label="Main">
-      <div class="navbar-brand">
-        <a class="navbar-item vault-logo" href="index.html">The Vault</a>
-        <button
-          class="navbar-burger"
-          type="button"
-          aria-label="Menu"
-          aria-expanded="false"
-          data-target="main-menu"
-        >
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-        </button>
-      </div>
-
-      <div id="main-menu" class="navbar-menu">
-        <div class="navbar-start">
-          <a class="navbar-item" href="index.html">Home</a>
-          <a class="navbar-item" href="#">Search</a>
-        </div>
-        <div class="navbar-end">
-          <a class="navbar-item" href="#">Cart</a>
-          <div class="navbar-item">
-            <a class="button is-dark" href="account.html">Account</a>
-          </div>
-        </div>
-      </div>
-    </nav>
+    <div id="site-nav"></div>
 
     <main class="section vault-auth">
       <div class="container vault-narrow">
@@ -182,10 +153,9 @@
       </div>
     </main>
 
-    <!-- Supabase's browser library, loaded from a CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/config.js"></script>
+    <script src="js/layout.js"></script>
     <script src="js/auth.js"></script>
-    <script src="js/nav.js"></script>
   </body>
 </html>

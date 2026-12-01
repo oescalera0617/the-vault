@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" class="has-navbar-fixed-top theme-light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Browse · The Vault</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+
+  <body>
+    <div id="site-nav"></div>
+
+    <main class="section">
+      <div class="container">
+        <h1 class="vault-page-title">Browse</h1>
+
+        <!-- Search, sort, and (on phones) the Filters button -->
+        <div class="vault-toolbar">
+          <div class="control has-icons-left vault-search">
+            <input
+              id="search-input"
+              class="input"
+              type="search"
+              placeholder="Search by name"
+              aria-label="Search by name"
+              autocomplete="off"
+            />
+            <span class="icon is-left">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </span>
+          </div>
+          <div class="select vault-sort">
+            <select id="sort-select" aria-label="Sort by">
+              <option value="name">Name: A to Z</option>
+              <option value="newest">Newest</option>
+              <option value="price_asc">Price: low to high</option>
+              <option value="price_desc">Price: high to low</option>
+            </select>
+          </div>
+          <button
+            id="filter-toggle"
+            class="button is-dark is-outlined vault-filter-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="filters"
+          >
+            Filters
+          </button>
+        </div>
+
+        <div class="columns is-desktop">
+          <!-- Filters: a sidebar on desktop, a collapsible panel on phones -->
+          <aside id="filters" class="column is-3 vault-filters">
+            <form id="filter-form">
+              <fieldset class="vault-filter-group">
+                <legend>Brand</legend>
+                <div id="brand-options"></div>
+              </fieldset>
+              <fieldset class="vault-filter-group">
+                <legend>Type</legend>
+                <div id="category-options"></div>
+              </fieldset>
+              <fieldset class="vault-filter-group">
+                <legend>Console</legend>
+                <div id="console-options"></div>
+              </fieldset>
+              <fieldset class="vault-filter-group">
+                <legend>Price</legend>
+                <div class="vault-price">
+                  <input
+                    id="min-price"
+                    class="input"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder="Min"
+                    aria-label="Minimum price"
+                  />
+                  <span>to</span>
+                  <input
+                    id="max-price"
+                    class="input"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder="Max"
+                    aria-label="Maximum price"
+                  />
+                </div>
+              </fieldset>
+              <label class="vault-check">
+                <input id="in-stock" type="checkbox" />
+                <span>In stock only</span>
+              </label>
+              <button
+                id="clear-filters"
+                class="button is-dark is-outlined is-fullwidth mt-4"
+                type="button"
+              >
+                Clear filters
+              </button>
+            </form>
+          </aside>
+
+          <!-- Results -->
+          <div class="column">
+            <p id="result-count" class="vault-result-count"></p>
+            <p id="browse-status" class="vault-status"></p>
+            <div id="browse-grid" class="columns is-multiline is-mobile"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/browse.js"></script>
+  </body>
+</html>
