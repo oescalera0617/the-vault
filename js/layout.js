@@ -4,8 +4,14 @@ const NAV_LINKS = [
   { label: "Home", href: "index.html", side: "start" },
   { label: "Browse", href: "browse.html", side: "start" },
   { label: "Trade in", href: "trade-in.html", side: "start" },
-  { label: "Cart", href: "cart.html", side: "end", badge: true },
+  { label: "Cart", href: "cart.html", side: "end", badge: "cart-count" },
   { label: "Orders", href: "orders.html", side: "end" },
+  {
+    label: "Alerts",
+    href: "notifications.html",
+    side: "end",
+    badge: "notif-count",
+  },
 ];
 
 // Which page are we on? (".html" is removed so it also works on Netlify)
@@ -21,7 +27,7 @@ const activeKey =
 function navLink(link) {
   const isActive = link.href.replace(".html", "") === activeKey;
   const badge = link.badge
-    ? ` <span id="cart-count" class="vault-badge" hidden>0</span>`
+    ? ` <span id="${link.badge}" class="vault-badge" hidden>0</span>`
     : "";
   return `<a class="navbar-item${isActive ? " is-active" : ""}" href="${link.href}">${link.label}${badge}</a>`;
 }

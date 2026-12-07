@@ -572,6 +572,87 @@ app.delete(
   },
 );
 
+// ---------- Orders ----------
+const PAYMENT_METHODS = ["card", "apple_pay", "klarna", "store_credit"];
+
+// POST /api/orders -> places an order, returns { id }
+app.post("/api/orders", requireUser, async (req, res) => {
+  const { items, paymentMethod, useCredit, shipping } = req.body || {};
+
+  if (!Array.isArray(items) || items.length < 1 || items.length > 30) {
+    return res.status(400).json({ error: "Your cart is empty or invalid." });
+  }
+  const cleanItems = items.map((item) => ({
+    id: Number(item && item.id),
+    qty: Number(item && item.qty),
+  }));
+  const badItem = cleanItems.some(
+    (item) =>
+      !Number.isInteger(item.id) ||
+      !Number.isInteger(item.qty) ||
+      item.qty < 1 ||
+      item.qty > 10,
+  );
+  if (badItem) return res.status(400).json({ error: "Your cart is invalid." });
+
+  if (!PAYMENT_METHODS.includes(paymentMethod)) {
+    return res.status(400).json({ error: "Choose a payment method." });
+  }
+
+  const ship = shipping || {};
+  const fields = ["name", "address", "city", "state", "zip"];
+  const complete = fields.every(
+    (field) =>
+      typeof ship[field] === "string" &&
+      ship[field].trim().length > 0 &&
+      ship[field].length <= 150,
+  );
+  if (!complete) {
+    return res
+      .status(400)
+      .json({ error: "Please fill in every shipping field." });
+  }
+
+  // The database function does the real work (prices, stock, credit)
+  const { data, error } = await req.db.rpc("place_order", {
+    p_items: cleanItems,
+    p_payment_method: paymentMethod,
+    p_use_credit: useCredit === true,
+    p_ship_name: ship.name,
+    p_ship_address: ship.address,
+    p_ship_city: ship.city,
+    p_ship_state: ship.state,
+    p_ship_zip: ship.zip,
+  });
+
+  if (error) {
+    // P0001 = a message we wrote ourselves in the function, safe to show.
+    // Anything else is logged here and hidden from the user.
+    if (error.code === "P0001")
+      return res.status(400).json({ error: error.message });
+    console.error(error);
+    return res.status(500).json({ error: "Couldn't place your order." });
+  }
+  res.status(201).json({ id: data });
+});
+
+// GET /api/orders -> the logged-in customer's own orders, newest first
+app.get("/api/orders", requireUser, async (req, res) => {
+  const { data, error } = await req.db
+    .from("orders")
+    .select("*, order_items(*)")
+    .eq("user_id", req.user.id) // employees can see all orders, so we filter explicitly
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: false })
+    .limit(50);
+
+  if (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Couldn't load your orders." });
+  }
+  res.json(data);
+});
+
 app.listen(PORT, () => {
   console.log(`The Vault API running at http://localhost:${PORT}`);
 });

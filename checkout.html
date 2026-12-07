@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" class="has-navbar-fixed-top theme-light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checkout · The Vault</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+
+  <body>
+    <div id="site-nav"></div>
+
+    <main class="section vault-auth">
+      <div class="container">
+        <h1 class="vault-page-title">Checkout</h1>
+        <div id="checkout-message" class="notification is-hidden"></div>
+        <p id="checkout-status" class="vault-status">Loading…</p>
+
+        <div id="checkout-login" class="vault-callout is-hidden">
+          <p>Please log in to check out.</p>
+          <a class="button is-dark" href="account.html">Log in or sign up</a>
+        </div>
+        <div id="checkout-empty" class="vault-callout is-hidden">
+          <p>Your cart is empty.</p>
+          <a class="button is-dark" href="browse.html">Browse games</a>
+        </div>
+
+        <div id="checkout-body" class="columns is-desktop is-hidden">
+          <div class="column">
+            <form id="checkout-form">
+              <h2 class="vault-section-heading">Shipping</h2>
+              <div class="field">
+                <label class="label" for="ship-name">Full name</label>
+                <input
+                  class="input"
+                  id="ship-name"
+                  type="text"
+                  autocomplete="name"
+                  maxlength="100"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label class="label" for="ship-address">Address</label>
+                <input
+                  class="input"
+                  id="ship-address"
+                  type="text"
+                  autocomplete="street-address"
+                  maxlength="150"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label class="label" for="ship-city">City</label>
+                <input
+                  class="input"
+                  id="ship-city"
+                  type="text"
+                  autocomplete="address-level2"
+                  maxlength="100"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label class="label" for="ship-state">State or territory</label>
+                <input
+                  class="input"
+                  id="ship-state"
+                  type="text"
+                  autocomplete="address-level1"
+                  maxlength="50"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label class="label" for="ship-zip">ZIP code</label>
+                <input
+                  class="input"
+                  id="ship-zip"
+                  type="text"
+                  autocomplete="postal-code"
+                  maxlength="20"
+                  required
+                />
+              </div>
+
+              <h2 class="vault-section-heading">Payment</h2>
+              <label id="credit-row" class="vault-check is-hidden">
+                <input id="use-credit" type="checkbox" />
+                <span id="credit-label"></span>
+              </label>
+
+              <fieldset id="payment-group" class="vault-filter-group">
+                <legend>Demo payment method</legend>
+                <label class="vault-option">
+                  <input type="radio" name="payment" value="card" checked />
+                  <span
+                    ><i
+                      class="fa-regular fa-credit-card"
+                      aria-hidden="true"
+                    ></i>
+                    Card</span
+                  >
+                </label>
+                <label class="vault-option">
+                  <input type="radio" name="payment" value="apple_pay" />
+                  <span
+                    ><i class="fa-brands fa-apple" aria-hidden="true"></i> Apple
+                    Pay</span
+                  >
+                </label>
+                <label class="vault-option">
+                  <input type="radio" name="payment" value="klarna" />
+                  <span
+                    ><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                    Klarna (pay later)</span
+                  >
+                </label>
+                <p class="help">
+                  Demo only: nothing is charged and no card details are
+                  collected.
+                </p>
+              </fieldset>
+            </form>
+          </div>
+
+          <aside class="column is-5">
+            <div class="vault-summary">
+              <h2 class="vault-summary-title">Order summary</h2>
+              <div id="summary-lines"></div>
+              <div class="vault-summary-row">
+                <span>Subtotal</span><strong id="sum-subtotal"></strong>
+              </div>
+              <div id="sum-credit-row" class="vault-summary-row is-hidden">
+                <span>Store credit</span><strong id="sum-credit"></strong>
+              </div>
+              <div class="vault-summary-row is-total">
+                <span>Total due</span><strong id="sum-due"></strong>
+              </div>
+              <button
+                id="place-order"
+                class="button is-dark is-fullwidth mt-4"
+                type="submit"
+                form="checkout-form"
+              >
+                Place order (demo)
+              </button>
+              <p class="help">This is a demo store. No real payment is made.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/notify.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/checkout.js"></script>
+  </body>
+</html>
