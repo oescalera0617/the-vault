@@ -11,7 +11,7 @@ function makeNotification(item) {
   );
 
   // Only our own pages are allowed as links, e.g. "trade-in.html"
-  if (item.link && /^[a-z-]+\.html$/.test(item.link)) {
+  if (item.link && /^[a-z-]+\.html(\?id=\d+)?$/.test(item.link)) {
     const view = el("a", "button is-dark is-outlined is-small mt-3", "View");
     view.href = item.link;
     card.append(view);

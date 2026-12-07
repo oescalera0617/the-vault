@@ -50,6 +50,7 @@ function renderProduct(product) {
   const heartIcon = el("i", "fa-solid fa-heart");
   heartIcon.setAttribute("aria-hidden", "true");
   heart.append(heartIcon);
+  wireHeart(heart, product.id);
 
   const actions = el("div", "vault-detail-actions");
   actions.append(addButton, heart);
@@ -78,6 +79,16 @@ function renderProduct(product) {
     actions,
     specs,
   );
+
+  if (soldOut) {
+    actions.after(
+      el(
+        "p",
+        "vault-note",
+        "Sold out. Tap the heart and we'll alert you when it's back.",
+      ),
+    );
+  }
 
   byId("product-detail").replaceChildren(left, right);
 }

@@ -55,6 +55,7 @@ function makeProductCard(
   columnClass = "column is-half-mobile is-one-quarter-tablet",
 ) {
   const column = el("div", columnClass);
+  column.dataset.productId = product.id; // lets the wishlist page find this card
   const card = el("article", "vault-product");
   card.dataset.brand = product.brand;
 
@@ -75,6 +76,7 @@ function makeProductCard(
   const heartIcon = el("i", "fa-solid fa-heart");
   heartIcon.setAttribute("aria-hidden", "true");
   heart.append(heartIcon);
+  wireHeart(heart, product.id);
   media.append(artLink, heart);
 
   const name = el("h3", "vault-product-name");

@@ -4,6 +4,7 @@ const NAV_LINKS = [
   { label: "Home", href: "index.html", side: "start" },
   { label: "Browse", href: "browse.html", side: "start" },
   { label: "Trade in", href: "trade-in.html", side: "start" },
+  { label: "Wishlist", href: "wishlist.html", side: "end" },
   { label: "Cart", href: "cart.html", side: "end", badge: "cart-count" },
   { label: "Orders", href: "orders.html", side: "end" },
   {
