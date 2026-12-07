@@ -1,9 +1,9 @@
 const CONFIG = {
   STORE_NAME: "The Vault",
-  API_URL: "http://localhost:3000",
+  API_URL: ["localhost", "127.0.0.1"].includes(location.hostname)
+    ? "http://localhost:3000"
+    : "https://YOUR-API-NAME.onrender.com",
   HOME_PRODUCT_COUNT: 4,
-  // Safe to be public: row-level security protects the data.
-  // NEVER put the secret / service_role key here.
   SUPABASE_URL: "https://ffhhyesncqjhtfrtmuqd.supabase.co",
   SUPABASE_KEY: "sb_publishable_xceBhzICWmB7Rt4hXX0Ftg_yVzo-VyX",
   BRANDS: ["Nintendo", "Sony", "Xbox", "Sega"],
