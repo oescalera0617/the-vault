@@ -38,6 +38,18 @@ function makeProductArt(product, className) {
   return art;
 }
 
+// Makes an "Add to cart" button actually add the product
+function wireAddButton(button, product) {
+  const label = button.textContent;
+  let timer;
+  button.addEventListener("click", () => {
+    const added = addToCart(Number(product.id), Number(product.stock));
+    button.textContent = added ? "Added ✓" : "Max in cart";
+    clearTimeout(timer);
+    timer = setTimeout(() => (button.textContent = label), 1200);
+  });
+}
+
 function makeProductCard(
   product,
   columnClass = "column is-half-mobile is-one-quarter-tablet",
@@ -88,6 +100,7 @@ function makeProductCard(
   addButton.type = "button";
   addButton.disabled = soldOut;
   addButton.dataset.productId = product.id;
+  if (!soldOut) wireAddButton(addButton, product);
 
   card.append(
     media,

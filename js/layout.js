@@ -3,20 +3,26 @@
 const NAV_LINKS = [
   { label: "Home", href: "index.html", side: "start" },
   { label: "Browse", href: "browse.html", side: "start" },
-  { label: "Cart", href: "#", side: "end" },
+  { label: "Cart", href: "cart.html", side: "end", badge: true },
+  { label: "Orders", href: "orders.html", side: "end" },
 ];
 
 // Which page are we on? (".html" is removed so it also works on Netlify)
 const currentPage =
   location.pathname.split("/").pop().replace(".html", "") || "index";
 // The product page highlights "Browse", since you arrive there from it
-const activeKey = currentPage === "product" ? "browse" : currentPage;
+// Pages that highlight a different menu item
+const activeKey =
+  { product: "browse", checkout: "cart" }[currentPage] || currentPage;
 
 // This HTML contains only our own fixed text, never user input,
 // so it's safe to build as a string.
 function navLink(link) {
   const isActive = link.href.replace(".html", "") === activeKey;
-  return `<a class="navbar-item${isActive ? " is-active" : ""}" href="${link.href}">${link.label}</a>`;
+  const badge = link.badge
+    ? ` <span id="cart-count" class="vault-badge" hidden>0</span>`
+    : "";
+  return `<a class="navbar-item${isActive ? " is-active" : ""}" href="${link.href}">${link.label}${badge}</a>`;
 }
 
 const startLinks = NAV_LINKS.filter((l) => l.side === "start")

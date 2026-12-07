@@ -88,6 +88,16 @@ app.get("/api/products", async (req, res) => {
   const brands = toList(req.query.brand, BRANDS);
   const categories = toList(req.query.category, CATEGORIES);
   const consoles = toList(req.query.console);
+  // ids=3,7,12 -> only those products (used by the cart)
+  const ids =
+    typeof req.query.ids === "string"
+      ? req.query.ids
+          .split(",")
+          .map(Number)
+          .filter(Number.isInteger)
+          .slice(0, 30)
+      : [];
+  if (req.query.ids !== undefined && !ids.length) return res.json([]);
   const minPrice = toPrice(req.query.min_price);
   const maxPrice = toPrice(req.query.max_price);
 
@@ -96,6 +106,7 @@ app.get("/api/products", async (req, res) => {
   if (brands.length) query = query.in("brand", brands);
   if (categories.length) query = query.in("category", categories);
   if (consoles.length) query = query.in("console", consoles);
+  if (ids.length) query = query.in("id", ids);
   if (minPrice !== null) query = query.gte("price", minPrice);
   if (maxPrice !== null) query = query.lte("price", maxPrice);
   if (in_stock === "true") query = query.gt("stock", 0);

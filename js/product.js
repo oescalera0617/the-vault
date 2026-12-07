@@ -38,6 +38,7 @@ function renderProduct(product) {
   addButton.type = "button";
   addButton.disabled = soldOut;
   addButton.dataset.productId = product.id;
+  if (!soldOut) wireAddButton(addButton, product);
 
   const heart = el(
     "button",
