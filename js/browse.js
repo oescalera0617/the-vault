@@ -108,6 +108,9 @@ function updateFilterButton(params) {
 
 async function loadResults() {
   const params = formToParams();
+  // One brand ticked? Dress the page in that brand's colors.
+  const chosenBrands = checkedValues("brand");
+  applyBrandTheme(chosenBrands.length === 1 ? chosenBrands[0] : null);
   history.replaceState(
     null,
     "",

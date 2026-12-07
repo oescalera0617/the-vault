@@ -14,3 +14,13 @@ html {
   background-color: var(--vault-bg);
   color-scheme: light;
 }
+
+/* Bulma colors some elements itself. On colored themes that can be unreadable,
+   so these follow the page text color instead. */
+a,
+strong,
+legend,
+dt,
+.label {
+  color: inherit;
+}

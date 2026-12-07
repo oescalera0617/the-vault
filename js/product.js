@@ -15,6 +15,7 @@ function specRow(label, value) {
 
 function renderProduct(product) {
   document.title = `${product.name} · ${CONFIG.STORE_NAME}`;
+  applyBrandTheme(product.brand);
   byId("product-status").textContent = "";
 
   const stock = Number(product.stock);

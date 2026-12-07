@@ -6,4 +6,65 @@
   --vault-on-dark: #f3bd37; /* background text on the dark color */
   --vault-on-bg: #160d08; /* dark text on the yellow */
   --vault-font: "Fraunces", serif;
+
+  /* The text color as R, G, B, so tints can be built from it: rgba(var(--vault-ink), 0.1) */
+  --vault-ink: 22, 13, 8;
+  --vault-nav-bg: var(--vault-bg);
+  --vault-danger: #8c1c13;
+  --vault-stripe: none; /* a colored line under the navbar (Sony only) */
+
+  /* Brand colors */
+  --brand-nintendo: #e60012;
+  --brand-sony: #0d0d0d;
+  --brand-xbox: #107c10;
+  --brand-sega: #0072b8;
+  --ps-stripe: linear-gradient(
+    90deg,
+    #e60012 0 25%,
+    #22a547 25% 50%,
+    #0070d1 50% 75%,
+    #f5c400 75% 100%
+  );
+}
+
+/* Brand themes: js/theme.js sets <html data-brand="..."> */
+html[data-brand="Nintendo"] {
+  --vault-bg: var(--brand-nintendo);
+  --vault-on-bg: #ffffff;
+  --vault-dark: #ffffff;
+  --vault-on-dark: var(--brand-nintendo);
+  --vault-ink: 255, 255, 255;
+  --vault-danger: #ffffff;
+}
+html[data-brand="Sony"] {
+  --vault-bg: var(--brand-sony);
+  --vault-on-bg: #ffffff;
+  --vault-dark: #ffffff;
+  --vault-on-dark: var(--brand-sony);
+  --vault-ink: 255, 255, 255;
+  --vault-danger: #ff8a80;
+  --vault-stripe: var(--ps-stripe);
+}
+html[data-brand="Xbox"] {
+  --vault-bg: var(--brand-xbox);
+  --vault-on-bg: #ffffff;
+  --vault-dark: #ffffff;
+  --vault-on-dark: var(--brand-xbox);
+  --vault-nav-bg: #0b0b0b; /* the black in "green and black" */
+  --vault-ink: 255, 255, 255;
+  --vault-danger: #ffffff;
+}
+html[data-brand="Sega"] {
+  --vault-bg: var(--brand-sega);
+  --vault-on-bg: #ffffff;
+  --vault-dark: #ffffff;
+  --vault-on-dark: var(--brand-sega);
+  --vault-ink: 255, 255, 255;
+  --vault-danger: #ffffff;
+}
+
+/* Dropdown lists follow the theme too */
+select option {
+  background-color: var(--vault-bg);
+  color: var(--vault-on-bg);
 }

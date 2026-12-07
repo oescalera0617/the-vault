@@ -69,7 +69,7 @@
 }
 .vault-card:hover {
   transform: translateY(-4px);
-  background-color: rgba(22, 13, 8, 0.04);
+  background-color: rgba(var(--vault-ink), 0.04);
 }
 .vault-step {
   font-size: 2.5rem;
@@ -82,7 +82,7 @@
 /* Navbar: sticky, with a hamburger on phones and tablets */
 .vault-topnav {
   background-color: var(
-    --vault-bg
+    --vault-nav-bg
   ); /* solid, so content scrolls beneath it cleanly */
   border-bottom: 1.5px solid rgba(22, 13, 8, 0.15);
 }
@@ -102,7 +102,7 @@
   background-color: rgba(22, 13, 8, 0.08);
 }
 .vault-topnav .navbar-menu {
-  background-color: var(--vault-bg); /* the dropdown on phones */
+  background-color: var(--vault-nav-bg); /* the dropdown on phones */
 }
 .vault-logo {
   font-size: 1.4rem;
@@ -682,7 +682,7 @@
 .notification.is-danger {
   border: 1.5px solid #8c1c13;
   border-radius: 1rem;
-  background-color: rgba(140, 28, 19, 0.08);
+  background-color: rgba(var(--vault-ink), 0.08);
   color: #8c1c13;
 }
 
@@ -1025,4 +1025,56 @@
   .vault-staff-row {
     grid-template-columns: 1fr;
   }
+}
+
+/* Sony's multicolor stripe under the navbar (invisible in other themes) */
+.vault-topnav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background-image: var(--vault-stripe);
+  pointer-events: none;
+}
+
+/* Shop by brand tiles */
+.vault-brand {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border: 1.5px solid var(--vault-dark);
+  border-radius: 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--vault-on-bg);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.vault-brand[data-brand="Nintendo"] {
+  --tile: var(--brand-nintendo);
+}
+.vault-brand[data-brand="Sony"] {
+  --tile: var(--brand-sony);
+}
+.vault-brand[data-brand="Xbox"] {
+  --tile: var(--brand-xbox);
+}
+.vault-brand[data-brand="Sega"] {
+  --tile: var(--brand-sega);
+}
+.vault-brand:hover,
+.vault-brand:focus-visible {
+  background-color: var(--tile);
+  border-color: var(--tile);
+  color: #ffffff;
+}
+.vault-brand[data-brand="Sony"]:hover,
+.vault-brand[data-brand="Sony"]:focus-visible {
+  background-image: var(--ps-stripe);
+  background-repeat: no-repeat;
+  background-size: 100% 0.4rem;
 }
