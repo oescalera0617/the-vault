@@ -84,6 +84,7 @@ function showResults(products) {
   resultsGrid.replaceChildren(
     ...products.map((product) => makeProductCard(product, CARD_COLUMNS)),
   );
+  fillRatings(resultsGrid);
   countText.textContent = `${products.length} ${products.length === 1 ? "result" : "results"}`;
   statusText.textContent = products.length
     ? ""

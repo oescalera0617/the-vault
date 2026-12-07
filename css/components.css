@@ -1078,3 +1078,100 @@
   background-repeat: no-repeat;
   background-size: 100% 0.4rem;
 }
+
+/* Stars */
+.vault-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+}
+.vault-rating[hidden] {
+  display: none;
+}
+.vault-stars {
+  display: inline-flex;
+  gap: 0.1rem;
+}
+.vault-rating-text {
+  opacity: 0.8;
+}
+
+/* Reviews section */
+.vault-reviews {
+  max-width: 44rem;
+  margin-top: 3rem;
+}
+.vault-review-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.vault-review-average {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.vault-review-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.vault-review-body {
+  margin-bottom: 0.5rem;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.vault-review-form {
+  margin-bottom: 1.5rem;
+}
+.vault-review-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Star picker: the stars are real radio buttons (so they work with a keyboard),
+   listed 5 to 1 in the HTML and flipped to read 1 to 5 here. */
+.vault-star-input {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+.vault-star-input legend {
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: 0.4rem;
+}
+.vault-star-row {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  gap: 0.25rem;
+}
+.vault-star-row input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.vault-star-row label {
+  font-size: 1.9rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.3;
+  border-radius: 0.25rem;
+}
+.vault-star-row input:checked ~ label,
+.vault-star-row label:hover,
+.vault-star-row label:hover ~ label {
+  opacity: 1;
+}
+.vault-star-row input:focus-visible + label {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

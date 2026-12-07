@@ -65,10 +65,14 @@ function renderProduct(product) {
   );
 
   const right = el("div", "column is-half");
+  const topRating = el("p", "vault-rating");
+  topRating.dataset.productId = product.id;
+  topRating.hidden = true;
   right.append(
     el("span", "vault-tag", product.brand),
     el("h1", "vault-detail-name", product.name),
     el("p", "vault-detail-meta", `${product.console} · ${product.condition}`),
+    topRating,
     el("p", "vault-detail-price", money(product.price)),
     availability,
     el(
@@ -91,6 +95,7 @@ function renderProduct(product) {
   }
 
   byId("product-detail").replaceChildren(left, right);
+  fillRatings(byId("product-detail"));
 }
 
 async function loadProduct() {

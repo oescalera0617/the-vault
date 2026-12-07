@@ -104,11 +104,16 @@ function makeProductCard(
   addButton.dataset.productId = product.id;
   if (!soldOut) wireAddButton(addButton, product);
 
+  const ratingLine = el("p", "vault-rating");
+  ratingLine.dataset.productId = product.id;
+  ratingLine.hidden = true; // stays hidden until a rating loads
+
   card.append(
     media,
     el("span", "vault-tag", product.brand),
     name,
     el("p", "vault-product-meta", `${product.console} · ${product.condition}`),
+    ratingLine,
     row,
     addButton,
   );
@@ -131,6 +136,7 @@ async function loadProducts() {
     const products = await response.json();
     status.textContent = "";
     products.forEach((product) => grid.append(makeProductCard(product)));
+    fillRatings(grid);
   } catch (error) {
     console.error(error);
     status.textContent =

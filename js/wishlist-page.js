@@ -47,6 +47,7 @@ async function init() {
     byId("wish-grid").replaceChildren(
       ...ordered.map((product) => makeProductCard(product, CARD_COLUMNS)),
     );
+    fillRatings(byId("wish-grid"));
     updateCount();
   } catch (error) {
     console.error(error);
