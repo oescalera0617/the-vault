@@ -422,6 +422,156 @@ app.post(
   },
 );
 
+// ---------- Staff: product management (create, update, delete) ----------
+
+// Turns "12.5" or 12.5 into a number, and anything else into NaN
+function toNumber(value) {
+  if (typeof value === "number") return value;
+  if (typeof value === "string" && value.trim() !== "") return Number(value);
+  return NaN;
+}
+
+// Checks and cleans the fields sent by the staff form.
+// Returns { row } when everything is valid, or { error } with a message.
+function parseProduct(body) {
+  const b = body || {};
+
+  const name = cleanText(b.name, 120);
+  const consoleName = cleanText(b.console, 60);
+  if (!name || !consoleName) return { error: "Name and console are required." };
+  if (!BRANDS.includes(b.brand)) return { error: "Choose a brand." };
+  if (!CATEGORIES.includes(b.category)) return { error: "Choose a type." };
+  if (!TRADE_CONDITIONS.includes(b.condition))
+    return { error: "Choose a condition." };
+
+  const price = toNumber(b.price);
+  if (!Number.isFinite(price) || price < 0 || price > 10000) {
+    return { error: "Enter a price between $0 and $10,000." };
+  }
+  const stock = toNumber(b.stock);
+  if (!Number.isInteger(stock) || stock < 0 || stock > 999) {
+    return { error: "Stock must be a whole number from 0 to 999." };
+  }
+
+  const description =
+    typeof b.description === "string" ? b.description.trim() : "";
+  if (description.length > 1000) {
+    return { error: "The description can be up to 1000 characters." };
+  }
+
+  // Optional. Only our own files (assets/...) or secure links are allowed.
+  const imageUrl = typeof b.imageUrl === "string" ? b.imageUrl.trim() : "";
+  if (
+    imageUrl &&
+    (imageUrl.length > 300 ||
+      /\s/.test(imageUrl) ||
+      !/^(assets\/|https:\/\/)/.test(imageUrl))
+  ) {
+    return {
+      error:
+        "The image must be a path starting with assets/ or a link starting with https://.",
+    };
+  }
+
+  return {
+    row: {
+      name,
+      brand: b.brand,
+      console: consoleName,
+      category: b.category,
+      price: Math.round(price * 100) / 100,
+      condition: b.condition,
+      description: description || null,
+      image_url: imageUrl || null,
+      stock,
+    },
+  };
+}
+
+// GET /api/staff/me -> lets the staff pages check "am I allowed in?"
+app.get("/api/staff/me", requireUser, requireEmployee, (req, res) => {
+  res.json({ ok: true });
+});
+
+// POST /api/staff/products -> add a product
+app.post(
+  "/api/staff/products",
+  requireUser,
+  requireEmployee,
+  async (req, res) => {
+    const parsed = parseProduct(req.body);
+    if (parsed.error) return res.status(400).json({ error: parsed.error });
+
+    const { data, error } = await req.db
+      .from("products")
+      .insert(parsed.row)
+      .select("id")
+      .single();
+
+    if (error) {
+      console.error(error);
+      return res.status(500).json({ error: "Couldn't add the product." });
+    }
+    res.status(201).json({ id: data.id });
+  },
+);
+
+// PUT /api/staff/products/5 -> edit a product
+app.put(
+  "/api/staff/products/:id",
+  requireUser,
+  requireEmployee,
+  async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id))
+      return res.status(400).json({ error: "Invalid product id." });
+
+    const parsed = parseProduct(req.body);
+    if (parsed.error) return res.status(400).json({ error: parsed.error });
+
+    const { data, error } = await req.db
+      .from("products")
+      .update(parsed.row)
+      .eq("id", id)
+      .select("id");
+
+    if (error) {
+      console.error(error);
+      return res.status(500).json({ error: "Couldn't save the product." });
+    }
+    if (!data || data.length === 0)
+      return res.status(404).json({ error: "Product not found." });
+    res.json({ ok: true });
+  },
+);
+
+// DELETE /api/staff/products/5 -> delete a product.
+// Past orders keep their own copy of the name and price.
+app.delete(
+  "/api/staff/products/:id",
+  requireUser,
+  requireEmployee,
+  async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id))
+      return res.status(400).json({ error: "Invalid product id." });
+
+    const { data, error } = await req.db
+      .from("products")
+      .delete()
+      .eq("id", id)
+      .select("id");
+
+    if (error) {
+      console.error(error);
+      return res.status(500).json({ error: "Couldn't delete the product." });
+    }
+    if (!data || data.length === 0)
+      return res.status(404).json({ error: "Product not found." });
+    res.json({ ok: true });
+  },
+);
+
 app.listen(PORT, () => {
   console.log(`The Vault API running at http://localhost:${PORT}`);
 });
