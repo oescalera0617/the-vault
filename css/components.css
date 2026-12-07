@@ -889,3 +889,99 @@
   font-size: 0.85rem;
   opacity: 0.8;
 }
+
+/* Forms: trade-in and staff pages */
+.vault-lead {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+.vault-form .label {
+  font-weight: 700;
+  color: var(--vault-on-bg);
+}
+.vault-form .input,
+.vault-form .textarea,
+.vault-form .select select {
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--vault-on-bg);
+  background-color: var(--vault-bg);
+  border: 1.5px solid var(--vault-dark);
+  box-shadow: none;
+}
+.vault-form .input,
+.vault-form .select select {
+  height: 3rem;
+  border-radius: 999px;
+}
+.vault-form .textarea {
+  min-height: 6rem;
+  border-radius: 1.25rem;
+}
+.vault-form .input::placeholder,
+.vault-form .textarea::placeholder {
+  color: rgba(22, 13, 8, 0.6);
+  opacity: 1;
+}
+.vault-form .input:focus,
+.vault-form .textarea:focus,
+.vault-form .select select:focus {
+  border-color: var(--vault-dark);
+  box-shadow: 0 0 0 3px rgba(22, 13, 8, 0.25);
+}
+.vault-form .select:not(.is-multiple):not(.is-loading)::after {
+  border-color: var(--vault-dark);
+}
+.vault-form .field .select,
+.vault-form .field .select select {
+  width: 100%;
+}
+.vault-form .input:-webkit-autofill,
+.vault-form .input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--vault-bg) inset;
+  -webkit-text-fill-color: var(--vault-on-bg);
+}
+
+/* Short messages inside request cards */
+.vault-note {
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background-color: rgba(22, 13, 8, 0.07);
+}
+
+/* Staff panel */
+.vault-detail-list {
+  margin: 0 0 0.5rem;
+}
+.vault-detail-list div {
+  display: flex;
+  gap: 1rem;
+  padding: 0.25rem 0;
+}
+.vault-detail-list dt {
+  min-width: 7.5rem;
+  font-weight: 700;
+}
+.vault-detail-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.vault-review {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(22, 13, 8, 0.2);
+}
+.vault-review-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.vault-review-row .input {
+  flex: 1 1 10rem;
+}
+.vault-review-row .button {
+  height: 3rem;
+}

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" class="has-navbar-fixed-top theme-light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trade-Ins · The Vault</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+  </head>
+
+  <body>
+    <div id="site-nav"></div>
+
+    <main class="section vault-form">
+      <div class="container vault-orders">
+        <h1 class="vault-page-title">Trade in</h1>
+        <p class="vault-lead">
+          Mail us a game and we'll review it. If we accept it, the credit goes
+          straight to your account.
+        </p>
+        <div id="tradein-message" class="notification is-hidden"></div>
+        <p id="tradein-status" class="vault-status">Loading…</p>
+
+        <div id="tradein-login" class="vault-callout is-hidden">
+          <p>Please log in to request a trade-in.</p>
+          <a class="button is-dark" href="account.html">Log in or sign up</a>
+        </div>
+
+        <div id="tradein-body" class="is-hidden">
+          <div class="vault-callout">
+            <p>1. Mail your game to:</p>
+            <p id="mail-address"></p>
+          </div>
+
+          <form id="tradein-form">
+            <h2 class="vault-section-heading">2. Tell us about it</h2>
+            <div class="field">
+              <label class="label" for="game-title">Game title</label>
+              <input
+                class="input"
+                id="game-title"
+                type="text"
+                maxlength="120"
+                required
+              />
+            </div>
+            <div class="field">
+              <label class="label" for="game-console">Console</label>
+              <div class="select is-fullwidth">
+                <select id="game-console" required></select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="game-condition">Condition</label>
+              <div class="select is-fullwidth">
+                <select id="game-condition" required></select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="game-notes">Notes (optional)</label>
+              <textarea
+                class="textarea"
+                id="game-notes"
+                maxlength="500"
+                rows="3"
+                placeholder="Missing manual, scratches, anything we should know"
+              ></textarea>
+            </div>
+
+            <h2 class="vault-section-heading">Return address on the package</h2>
+            <p class="help mb-3">
+              Use the address written on the package, so we can match it when it
+              arrives.
+            </p>
+            <div class="field">
+              <label class="label" for="from-name">Full name</label>
+              <input
+                class="input"
+                id="from-name"
+                type="text"
+                autocomplete="name"
+                maxlength="100"
+                required
+              />
+            </div>
+            <div class="field">
+              <label class="label" for="from-address">Address</label>
+              <input
+                class="input"
+                id="from-address"
+                type="text"
+                autocomplete="street-address"
+                maxlength="150"
+                required
+              />
+            </div>
+            <div class="field">
+              <label class="label" for="from-city">City</label>
+              <input
+                class="input"
+                id="from-city"
+                type="text"
+                autocomplete="address-level2"
+                maxlength="100"
+                required
+              />
+            </div>
+            <div class="columns is-mobile">
+              <div class="column">
+                <label class="label" for="from-state">State or territory</label>
+                <input
+                  class="input"
+                  id="from-state"
+                  type="text"
+                  autocomplete="address-level1"
+                  maxlength="50"
+                  required
+                />
+              </div>
+              <div class="column">
+                <label class="label" for="from-zip">ZIP code</label>
+                <input
+                  class="input"
+                  id="from-zip"
+                  type="text"
+                  autocomplete="postal-code"
+                  maxlength="20"
+                  required
+                />
+              </div>
+            </div>
+
+            <button
+              id="tradein-submit"
+              class="button is-dark is-fullwidth mt-4"
+              type="submit"
+            >
+              Submit trade-in request
+            </button>
+          </form>
+
+          <h2 class="vault-section-heading mt-6">Your requests</h2>
+          <p id="requests-status" class="vault-status"></p>
+          <div id="requests-list"></div>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/trade-in.js"></script>
+  </body>
+</html>

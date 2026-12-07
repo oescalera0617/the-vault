@@ -170,6 +170,258 @@ app.get("/api/consoles", async (req, res) => {
   res.json(names);
 });
 
+// Checks the login token the browser sends. Supabase verifies it, so a
+// forged or expired token is rejected. req.db then acts AS THAT USER,
+// so the database's row-level security rules still apply.
+async function requireUser(req, res, next) {
+  try {
+    const header = req.headers.authorization || "";
+    const token = header.startsWith("Bearer ") ? header.slice(7) : "";
+    if (!token) return res.status(401).json({ error: "Please log in." });
+
+    const { data, error } = await supabase.auth.getUser(token);
+    if (error || !data || !data.user) {
+      return res.status(401).json({ error: "Please log in again." });
+    }
+
+    req.user = data.user;
+    req.db = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY, {
+      global: { headers: { Authorization: `Bearer ${token}` } },
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    next();
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Something went wrong." });
+  }
+}
+
+// ---------- Trade-ins ----------
+// These two lists must match CONFIG.TRADE_CONSOLES and TRADE_CONDITIONS in js/config.js
+const TRADE_CONSOLES = [
+  "NES",
+  "SNES",
+  "N64",
+  "GameCube",
+  "Game Boy",
+  "Game Boy Color",
+  "Game Boy Advance",
+  "PlayStation",
+  "PlayStation 2",
+  "Xbox",
+  "Sega Genesis",
+  "Sega Saturn",
+  "Dreamcast",
+];
+const TRADE_CONDITIONS = ["Mint", "Good", "Fair", "Poor"];
+const TRADE_STATUSES = ["pending", "accepted", "rejected", "cancelled"];
+
+// Returns the trimmed text if it's 1 to max characters, otherwise null
+function cleanText(value, max) {
+  if (typeof value !== "string") return null;
+  const text = value.trim();
+  return text.length >= 1 && text.length <= max ? text : null;
+}
+
+// Staff-only routes: runs after requireUser. Asks the database for the
+// caller's role (as the caller, so row-level security still applies).
+async function requireEmployee(req, res, next) {
+  const { data, error } = await req.db
+    .from("profiles")
+    .select("role")
+    .eq("id", req.user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Something went wrong." });
+  }
+  if (!data || data.role !== "employee") {
+    return res.status(403).json({ error: "Staff only." });
+  }
+  next();
+}
+
+// POST /api/trade-ins -> a customer submits a request
+app.post("/api/trade-ins", requireUser, async (req, res) => {
+  const body = req.body || {};
+  const from = body.from || {};
+
+  const row = {
+    game_title: cleanText(body.gameTitle, 120),
+    console: TRADE_CONSOLES.includes(body.console) ? body.console : null,
+    condition: TRADE_CONDITIONS.includes(body.condition)
+      ? body.condition
+      : null,
+    from_name: cleanText(from.name, 100),
+    from_address: cleanText(from.address, 150),
+    from_city: cleanText(from.city, 100),
+    from_state: cleanText(from.state, 50),
+    from_zip: cleanText(from.zip, 20),
+  };
+  if (Object.values(row).some((value) => value === null)) {
+    return res
+      .status(400)
+      .json({ error: "Please fill in every required field." });
+  }
+
+  // Notes are optional
+  const notes = typeof body.notes === "string" ? body.notes.trim() : "";
+  if (notes.length > 500) {
+    return res
+      .status(400)
+      .json({ error: "Notes can be up to 500 characters." });
+  }
+  row.notes = notes || null;
+
+  const { data, error } = await req.db
+    .from("trade_ins")
+    .insert(row)
+    .select("id")
+    .single();
+
+  if (error) {
+    console.error(error); // full details stay in YOUR terminal
+    // 42501 = blocked by a security rule, most often the 5-pending limit
+    if (error.code === "42501") {
+      return res.status(429).json({
+        error:
+          "You can have up to 5 pending trade-ins. Wait for a review or cancel one.",
+      });
+    }
+    return res.status(500).json({ error: "Couldn't submit your trade-in." });
+  }
+  res.status(201).json({ id: data.id });
+});
+
+// GET /api/trade-ins -> the logged-in customer's own requests, newest first
+app.get("/api/trade-ins", requireUser, async (req, res) => {
+  const { data, error } = await req.db
+    .from("trade_ins")
+    .select(
+      "id, game_title, console, condition, notes, status, credit_amount, reject_reason, created_at",
+    )
+    .eq("user_id", req.user.id) // employees can see everyone's, so we filter explicitly
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: false })
+    .limit(50);
+
+  if (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Couldn't load your trade-ins." });
+  }
+  res.json(data);
+});
+
+// PATCH /api/trade-ins/5/cancel -> a customer cancels their own pending request
+app.patch("/api/trade-ins/:id/cancel", requireUser, async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id))
+    return res.status(400).json({ error: "Invalid request id." });
+
+  const { data, error } = await req.db
+    .from("trade_ins")
+    .update({ status: "cancelled" })
+    .eq("id", id)
+    .eq("user_id", req.user.id)
+    .eq("status", "pending")
+    .select("id");
+
+  if (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Couldn't cancel that request." });
+  }
+  if (!data || data.length === 0) {
+    return res
+      .status(409)
+      .json({ error: "This trade-in can't be cancelled anymore." });
+  }
+  res.json({ ok: true });
+});
+
+// GET /api/staff/trade-ins?status=pending -> staff see everyone's requests
+app.get(
+  "/api/staff/trade-ins",
+  requireUser,
+  requireEmployee,
+  async (req, res) => {
+    const status = req.query.status;
+
+    let query = req.db.from("trade_ins").select("*, profiles(display_name)");
+    if (TRADE_STATUSES.includes(status)) query = query.eq("status", status);
+
+    // Oldest first for the pending queue (first come, first served)
+    const oldestFirst = status === "pending";
+    query = query
+      .order("created_at", { ascending: oldestFirst })
+      .order("id", { ascending: oldestFirst })
+      .limit(100);
+
+    const { data, error } = await query;
+    if (error) {
+      console.error(error);
+      return res.status(500).json({ error: "Couldn't load trade-ins." });
+    }
+    res.json(data);
+  },
+);
+
+// POST /api/staff/trade-ins/5/review -> accept (with credit) or reject (with reason)
+app.post(
+  "/api/staff/trade-ins/:id/review",
+  requireUser,
+  requireEmployee,
+  async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id))
+      return res.status(400).json({ error: "Invalid request id." });
+
+    const { decision, credit, reason } = req.body || {};
+    if (!["accepted", "rejected"].includes(decision)) {
+      return res.status(400).json({ error: "Choose accept or reject." });
+    }
+
+    let creditAmount = null;
+    let cleanReason = null;
+    if (decision === "accepted") {
+      creditAmount = Number(credit);
+      if (
+        !Number.isFinite(creditAmount) ||
+        creditAmount <= 0 ||
+        creditAmount > 500
+      ) {
+        return res
+          .status(400)
+          .json({ error: "Enter a credit amount between $0.01 and $500.00." });
+      }
+    } else {
+      cleanReason = cleanText(reason, 300);
+      if (!cleanReason) {
+        return res
+          .status(400)
+          .json({ error: "Please give a reason (up to 300 characters)." });
+      }
+    }
+
+    // The database function does the real work and double-checks everything
+    const { error } = await req.db.rpc("review_trade_in", {
+      p_id: id,
+      p_decision: decision,
+      p_credit: creditAmount,
+      p_reason: cleanReason,
+    });
+
+    if (error) {
+      // P0001 = a message we wrote ourselves in the function, safe to show
+      if (error.code === "P0001")
+        return res.status(400).json({ error: error.message });
+      console.error(error);
+      return res.status(500).json({ error: "Couldn't save your decision." });
+    }
+    res.json({ ok: true });
+  },
+);
+
 app.listen(PORT, () => {
   console.log(`The Vault API running at http://localhost:${PORT}`);
 });

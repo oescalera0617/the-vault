@@ -1,6 +1,4 @@
 // The connection from the browser to Supabase.
-// "supabase" is the global object the CDN script provides.
-const vaultDb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
 
 // Shortcut: find an element by its id
 const $ = (id) => document.getElementById(id);
@@ -103,7 +101,7 @@ async function render(session) {
   // .eq("id", ...) matters because employees are allowed to see every row.
   const { data, error } = await vaultDb
     .from("profiles")
-    .select("display_name, store_credit")
+    .select("display_name, store_credit, role")
     .eq("id", session.user.id)
     .maybeSingle();
 
@@ -116,6 +114,7 @@ async function render(session) {
   $("account-initial").textContent =
     data.display_name.charAt(0).toUpperCase() || "?";
   $("account-credit").textContent = `$${Number(data.store_credit).toFixed(2)}`;
+  $("staff-link").classList.toggle("is-hidden", data.role !== "employee");
 }
 
 // Runs once when the page loads, then again on every login or logout.
