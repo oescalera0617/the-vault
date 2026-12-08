@@ -4,12 +4,16 @@ services:
     runtime: static
     staticPublishPath: ./public
     routes:
-      # 1. Redirect /something.html to /something
       - type: redirect
-        source: /something.html
-        destination: /something
-
-      # 2. Internally serve /something.html when /something is requested
+        source: /about.html
+        destination: /about
       - type: rewrite
-        source: /something
-        destination: /something.html
+        source: /about
+        destination: /about.html
+
+      - type: redirect
+        source: /contact.html
+        destination: /contact
+      - type: rewrite
+        source: /contact
+        destination: /contact.html
