@@ -1297,3 +1297,10 @@ html[data-vault-theme="dark"] .vault-hero::before {
     content: none;
   }
 }
+
+/* CAPTCHA widget */
+.vault-captcha {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.25rem;
+}

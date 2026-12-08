@@ -3,6 +3,50 @@
 // Shortcut: find an element by its id
 const $ = (id) => document.getElementById(id);
 
+// ---------- CAPTCHA (Cloudflare Turnstile) ----------
+// Each form gets its own widget. A token works only once, so we reset after every attempt.
+const captcha = {
+  login: { id: null, token: null },
+  signup: { id: null, token: null },
+};
+
+function renderCaptcha(kind) {
+  const slot = captcha[kind];
+  if (slot.id !== null) return; // already drawn
+  if (!window.turnstile || !CONFIG.TURNSTILE_SITE_KEY) return; // not ready, or not set up
+
+  const dark = document.documentElement.dataset.vaultTheme === "dark";
+  slot.id = turnstile.render(`#${kind}-captcha`, {
+    sitekey: CONFIG.TURNSTILE_SITE_KEY,
+    theme: dark ? "dark" : "light",
+    size: window.innerWidth < 400 ? "compact" : "normal", // fits small phones
+    callback: (token) => (slot.token = token),
+    "expired-callback": () => (slot.token = null),
+    "error-callback": () => (slot.token = null),
+  });
+}
+
+function resetCaptcha(kind) {
+  const slot = captcha[kind];
+  slot.token = null;
+  if (slot.id !== null) turnstile.reset(slot.id);
+}
+
+// The token to send. undefined = CAPTCHA isn't set up. null = the check hasn't finished yet.
+function captchaToken(kind) {
+  if (!CONFIG.TURNSTILE_SITE_KEY) return undefined;
+  return captcha[kind].token;
+}
+
+function authErrorText(error, fallback) {
+  return /captcha/i.test(error.message)
+    ? "The security check failed. Please try again."
+    : fallback;
+}
+
+// Cloudflare's script calls this once it has loaded
+window.onTurnstileReady = () => renderCaptcha(mode);
+
 // ---------- Messages ----------
 // textContent keeps text as plain text, never as HTML.
 function showMessage(text, type) {
@@ -36,6 +80,7 @@ function setMode(newMode) {
     ? "New here? Create an account"
     : "Already have an account? Log in";
   clearMessage();
+  renderCaptcha(isLogin ? "login" : "signup"); // the sign-up widget is drawn the first time that form is shown
 }
 
 $("auth-toggle").addEventListener("click", () => {
@@ -47,13 +92,23 @@ $("signup-form").addEventListener("submit", async (event) => {
   event.preventDefault(); // stop the page from reloading
   clearMessage();
 
+  const token = captchaToken("signup");
+  if (token === null) {
+    return showMessage(
+      "Please wait for the security check to finish.",
+      "is-danger",
+    );
+  }
+
   const { data, error } = await vaultDb.auth.signUp({
     email: $("signup-email").value.trim(),
     password: $("signup-password").value,
+    options: { captchaToken: token },
   });
+  resetCaptcha("signup"); // each token works only once
 
   if (error) {
-    return showMessage(error.message, "is-danger");
+    return showMessage(authErrorText(error, error.message), "is-danger");
   }
   if (!data.session) {
     // Happens when "Confirm email" is turned on in Supabase
@@ -67,15 +122,25 @@ $("login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   clearMessage();
 
+  const token = captchaToken("login");
+  if (token === null) {
+    return showMessage(
+      "Please wait for the security check to finish.",
+      "is-danger",
+    );
+  }
+
   const { error } = await vaultDb.auth.signInWithPassword({
     email: $("login-email").value.trim(),
     password: $("login-password").value,
+    options: { captchaToken: token },
   });
+  resetCaptcha("login");
 
   if (error) {
     // Deliberately vague: don't reveal whether the email exists
     return showMessage(
-      "Couldn't log in. Check your email and password.",
+      authErrorText(error, "Couldn't log in. Check your email and password."),
       "is-danger",
     );
   }

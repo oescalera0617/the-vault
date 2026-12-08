@@ -44,6 +44,8 @@ const CONFIG = {
     "Sega Saturn": { Mint: 25, Good: 18, Fair: 12, Poor: 6 },
     Dreamcast: { Mint: 22, Good: 15, Fair: 10, Poor: 5 },
   },
+
+  TURNSTILE_SITE_KEY: "0x4AAAAAAGlJmj41O2Mar0UU",
 };
 
 function tradeEstimate(consoleName, condition) {

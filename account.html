@@ -75,6 +75,7 @@
                 </span>
               </div>
             </div>
+            <div id="login-captcha" class="vault-captcha"></div>
             <button class="button is-dark is-fullwidth mt-5" type="submit">
               Log in
             </button>
@@ -114,6 +115,7 @@
                 </span>
               </div>
             </div>
+            <div id="signup-captcha" class="vault-captcha"></div>
             <button class="button is-dark is-fullwidth mt-5" type="submit">
               Create account
             </button>
@@ -167,6 +169,11 @@
     <script src="js/cart.js"></script>
     <script src="js/db.js"></script>
     <script src="js/auth.js"></script>
+    <script
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileReady"
+      async
+      defer
+    ></script>
     <script src="js/notify.js"></script>
   </body>
 </html>
