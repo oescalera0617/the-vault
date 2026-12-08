@@ -7,7 +7,7 @@ Tienda en línea de videojuegos, consolas y accesorios retro (hasta la sexta gen
 El pago es una demostración: no se procesan cobros reales.
 
 - **Sitio:** https://the-vault-web.netlify.app
-- **API:** [URL de Render]
+- **API:** https://the-vault-api-hm1l.onrender.com
 
 _Nota: La API usa un plan gratuito que se suspende al estar inactiva; la primera carga puede tardar hasta un minuto._
 
