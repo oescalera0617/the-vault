@@ -34,6 +34,43 @@
           Mail us a game and we'll review it. If we accept it, the credit goes
           straight to your account.
         </p>
+        <section class="vault-calc" aria-labelledby="calc-heading">
+          <h2 id="calc-heading" class="vault-section-heading">
+            Estimate your credit
+          </h2>
+          <div class="field">
+            <label class="label" for="calc-console">Console</label>
+            <div class="select is-fullwidth">
+              <select id="calc-console"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="calc-condition">Condition</label>
+            <div class="select is-fullwidth">
+              <select id="calc-condition"></select>
+            </div>
+          </div>
+
+          <div class="vault-estimate" aria-live="polite">
+            <p class="vault-estimate-label">Estimated credit</p>
+            <p id="calc-result" class="vault-estimate-amount">
+              Choose a console and condition
+            </p>
+            <p class="help">
+              A typical game. This is only an estimate: our staff set the final
+              credit after they review your game, and rare titles may be worth
+              more.
+            </p>
+          </div>
+
+          <button
+            id="calc-use"
+            class="button is-dark is-outlined is-fullwidth mt-3 is-hidden"
+            type="button"
+          >
+            Use these details in my request
+          </button>
+        </section>
         <div id="tradein-message" class="notification is-hidden"></div>
         <p id="tradein-status" class="vault-status">Loading…</p>
 
@@ -170,6 +207,7 @@
     <script src="js/db.js"></script>
     <script src="js/products.js"></script>
     <script src="js/trade-in.js"></script>
+    <script src="js/trade-calc.js"></script>
     <script src="js/notify.js"></script>
   </body>
 </html>

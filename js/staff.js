@@ -14,7 +14,7 @@ function detailRow(label, value) {
   return row;
 }
 
-function makeReviewForm(id) {
+function makeReviewForm(id, suggested) {
   const form = el("div", "vault-review");
 
   const credit = document.createElement("input");
@@ -25,6 +25,7 @@ function makeReviewForm(id) {
   credit.step = "0.01";
   credit.placeholder = "Credit amount ($)";
   credit.setAttribute("aria-label", "Credit amount in dollars");
+  if (suggested !== null) credit.value = suggested.toFixed(2);
   const accept = el("button", "button is-dark", "Accept");
   accept.type = "button";
   const acceptRow = el("div", "vault-review-row");
@@ -74,10 +75,12 @@ function makeReviewCard(request) {
 
   const customer =
     (request.profiles && request.profiles.display_name) || "Unknown";
+  const estimate = tradeEstimate(request.console, request.condition);
   const details = el("dl", "vault-detail-list");
   details.append(
     detailRow("Customer", customer),
     detailRow("Notes", request.notes || "None"),
+    detailRow("Estimate", estimate === null ? "No estimate" : money(estimate)),
     detailRow(
       "Package from",
       `${request.from_name}, ${request.from_address}, ${request.from_city}, ${request.from_state} ${request.from_zip}`,
@@ -103,7 +106,8 @@ function makeReviewCard(request) {
       ),
     );
   }
-  if (request.status === "pending") card.append(makeReviewForm(request.id));
+  if (request.status === "pending")
+    card.append(makeReviewForm(request.id, estimate));
   return card;
 }
 
