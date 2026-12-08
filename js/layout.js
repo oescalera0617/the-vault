@@ -63,6 +63,11 @@ document.getElementById("site-nav").innerHTML = `
     </div>
   </nav>`;
 
+// Color-theme swatches (the function lives in js/theme.js)
+if (typeof mountThemeToggle === "function") {
+  mountThemeToggle(document.querySelector("#site-nav .navbar-end"));
+}
+
 // Opens and closes the mobile menu when the hamburger is tapped
 const burger = document.querySelector(".navbar-burger");
 const menu = document.getElementById("main-menu");

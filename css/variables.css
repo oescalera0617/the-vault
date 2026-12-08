@@ -27,6 +27,28 @@
   );
 }
 
+/* Preset themes: js/theme.js sets <html data-vault-theme="..."> */
+/* Classic is the default, so it needs no block. */
+html[data-vault-theme="dark"] {
+  color-scheme: dark; /* native controls (scrollbars, checkboxes) go dark too */
+  --vault-bg: #160d08;
+  --vault-on-bg: #f6ebd0;
+  --vault-dark: #f3bd37; /* buttons, outlines, and badges turn mustard */
+  --vault-on-dark: #160d08;
+  --vault-nav-bg: #0e0805;
+  --vault-ink: 246, 235, 208;
+  --vault-danger: #ff8a80;
+}
+html[data-vault-theme="cream"] {
+  --vault-bg: #f7eedc;
+  --vault-on-bg: #160d08;
+  --vault-dark: #160d08;
+  --vault-on-dark: #fff8e7;
+  --vault-nav-bg: #f7eedc;
+  --vault-ink: 22, 13, 8;
+  --vault-danger: #8c1c13;
+}
+
 /* Brand themes: js/theme.js sets <html data-brand="..."> */
 html[data-brand="Nintendo"] {
   --vault-bg: var(--brand-nintendo);

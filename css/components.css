@@ -1212,3 +1212,88 @@
 #tradein-form {
   scroll-margin-top: 5rem;
 }
+
+/* Theme swatches in the navbar: each shows its preset's two colors */
+.vault-themes {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.vault-swatch {
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  border: 1.5px solid var(--vault-on-bg);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.vault-swatch[data-theme-choice="classic"] {
+  background: linear-gradient(135deg, #f3bd37 50%, #160d08 50%);
+}
+.vault-swatch[data-theme-choice="dark"] {
+  background: linear-gradient(135deg, #160d08 50%, #f3bd37 50%);
+}
+.vault-swatch[data-theme-choice="cream"] {
+  background: linear-gradient(135deg, #f7eedc 50%, #160d08 50%);
+}
+/* The active one gets a ring (a small gap, then an outline) */
+.vault-swatch[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--vault-nav-bg),
+    0 0 0 4px var(--vault-on-bg);
+}
+.vault-swatch:focus-visible {
+  outline: 2px solid var(--vault-on-bg);
+  outline-offset: 4px;
+} /* Theme swatches in the navbar: each shows its preset's two colors */
+.vault-themes {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.vault-swatch {
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  border: 1.5px solid var(--vault-on-bg);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.vault-swatch[data-theme-choice="classic"] {
+  background: linear-gradient(135deg, #f3bd37 50%, #160d08 50%);
+}
+.vault-swatch[data-theme-choice="dark"] {
+  background: linear-gradient(135deg, #160d08 50%, #f3bd37 50%);
+}
+.vault-swatch[data-theme-choice="cream"] {
+  background: linear-gradient(135deg, #f7eedc 50%, #160d08 50%);
+}
+/* The active one gets a ring (a small gap, then an outline) */
+.vault-swatch[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--vault-nav-bg),
+    0 0 0 4px var(--vault-on-bg);
+}
+.vault-swatch:focus-visible {
+  outline: 2px solid var(--vault-on-bg);
+  outline-offset: 4px;
+}
+
+/* Dark theme: a soft mustard disc so the black controller stays visible */
+html[data-vault-theme="dark"] .vault-hero::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 2%;
+  width: min(34rem, 60vw);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background-color: var(--vault-dark);
+  opacity: 0.16;
+}
+@media screen and (max-width: 768px) {
+  html[data-vault-theme="dark"] .vault-hero::before {
+    content: none;
+  }
+}
