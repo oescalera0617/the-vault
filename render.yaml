@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: my-static-site
+    name: the-vault-api
     runtime: static
     staticPublishPath: ./public
     routes:
