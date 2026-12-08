@@ -76,3 +76,42 @@ burger.addEventListener("click", () => {
   menu.classList.toggle("is-active", isOpen);
   burger.setAttribute("aria-expanded", String(isOpen));
 });
+
+// ---------- Footer ----------
+// Built here so every page gets the same one. This HTML contains only our
+// own fixed text and settings, never user input, so it's safe as a string.
+const footerBrandLinks = CONFIG.BRANDS.map(
+  (brand) =>
+    `<li><a href="browse.html?brand=${encodeURIComponent(brand)}">${brand}</a></li>`,
+).join("");
+
+const footer = document.createElement("footer");
+footer.className = "vault-footer";
+footer.innerHTML = `
+  <div class="container">
+    <div class="columns">
+      <div class="column is-half">
+        <p class="vault-footer-brand">${CONFIG.STORE_NAME}</p>
+        <p>Vintage games, consoles, and accessories, up to the sixth generation.</p>
+      </div>
+      <div class="column">
+        <p class="vault-footer-heading">Shop</p>
+        <ul>${footerBrandLinks}</ul>
+      </div>
+      <div class="column">
+        <p class="vault-footer-heading">Help</p>
+        <ul>
+          <li><a href="trade-in.html">Trade in</a></li>
+          <li><a href="orders.html">Orders</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li><a href="account.html">Account</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="vault-footer-small">
+      © ${new Date().getFullYear()} ${CONFIG.STORE_NAME}. A student project.
+      Demo store: no real payments are made.
+      Not affiliated with Nintendo, Sony, Microsoft, or Sega.
+    </p>
+  </div>`;
+document.body.append(footer);

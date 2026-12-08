@@ -90,7 +90,6 @@
   color: var(--vault-on-bg);
   font-weight: 700;
 }
-.vault-topnav a.navbar-item:hover,
 .vault-topnav a.navbar-item.is-active {
   background-color: rgba(22, 13, 8, 0.08);
   color: var(--vault-on-bg);
@@ -1303,4 +1302,66 @@ html[data-vault-theme="dark"] .vault-hero::before {
   display: flex;
   justify-content: center;
   margin-top: 1.25rem;
+}
+
+/* Navbar links: no hover effect. Only the current page is highlighted. */
+.vault-topnav a.navbar-item,
+.vault-topnav a.navbar-item:hover,
+.vault-topnav a.navbar-item:focus {
+  background-color: transparent;
+  color: var(--vault-on-bg);
+}
+.vault-topnav a.navbar-item.is-active,
+.vault-topnav a.navbar-item.is-active:hover,
+.vault-topnav a.navbar-item.is-active:focus {
+  background-color: rgba(var(--vault-ink, 22, 13, 8), 0.08);
+}
+/* Keep a visible outline for people navigating with the keyboard */
+.vault-topnav a.navbar-item:focus-visible {
+  outline: 2px solid var(--vault-on-bg);
+  outline-offset: -2px;
+}
+
+/* Footer: sits at the bottom of short pages, too */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.vault-footer {
+  margin-top: auto;
+  padding: 2.5rem 1.5rem 1.5rem;
+  border-top: 1.5px solid var(--vault-dark);
+  color: var(--vault-on-bg);
+}
+
+.vault-footer a {
+  color: inherit;
+}
+.vault-footer a:hover {
+  text-decoration: underline;
+}
+.vault-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.vault-footer li {
+  margin-bottom: 0.35rem;
+}
+.vault-footer-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.vault-footer-heading {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.vault-footer-small {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(var(--vault-ink, 22, 13, 8), 0.2);
+  font-size: 0.8rem;
+  opacity: 0.75;
 }
